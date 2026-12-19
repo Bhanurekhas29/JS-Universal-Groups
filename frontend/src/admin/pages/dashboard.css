@@ -1,0 +1,56 @@
+.dsh { display: grid; gap: 1rem; max-width: 1180px; }
+.dsh h2, .dsh h3 { margin: 0; }
+.dsh-banner { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 1.1rem 1.25rem; border-radius: 14px; background: var(--color-secondary); color: #fff; }
+.dsh-banner h2 { font-size: 1.25rem; color: #fff; }
+.dsh-banner p { margin: 0.15rem 0 0; font-size: 0.85rem; opacity: 0.85; }
+.dsh-live { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 1rem; border-radius: 99px; background: var(--color-accent); color: #fff; font-weight: 600; font-size: 0.85rem; text-decoration: none; }
+.dsh-live span { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: dsh-pulse 2s ease-in-out infinite; }
+.dsh-error { color: var(--color-error); }
+.dsh-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; }
+.dsh-card { position: relative; overflow: hidden; display: block; padding: 1rem 1.1rem; border-radius: 14px; background: var(--c); color: #fff; text-decoration: none; transition: transform var(--transition), box-shadow var(--transition); }
+.dsh-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(7, 24, 48, 0.22); }
+.dsh-card svg { position: absolute; right: 0.8rem; top: 0.8rem; width: 30px; height: 30px; opacity: 0.35; }
+.dsh-card small { display: block; font-size: 0.82rem; opacity: 0.92; }
+.dsh-card b { display: block; font-size: 1.9rem; font-weight: 600; line-height: 1.2; margin-top: 0.1rem; }
+.dsh-card i { font-style: normal; font-size: 0.8rem; opacity: 0.92; }
+.dsh-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0.8rem; align-items: start; }
+.dsh-side { display: grid; gap: 0.8rem; }
+.dsh-box { background: #fff; border: 1px solid var(--color-border, #e4e1e8); border-radius: 14px; padding: 1rem 1.1rem; min-width: 0; }
+.dsh-box h3 { font-size: 0.95rem; margin-bottom: 0.7rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.dsh-box h3 a { font-size: 0.8rem; font-weight: 500; color: var(--color-accent-2); text-decoration: none; }
+.dsh-empty { margin: 0; color: var(--color-text-muted); font-size: 0.88rem; }
+.dsh-bars { display: flex; align-items: flex-end; gap: 0.5rem; height: 150px; }
+.dsh-bars > div { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.25rem; }
+.dsh-bars em { font-style: normal; font-size: 0.75rem; font-weight: 600; }
+.dsh-bars span { width: 100%; border-radius: 6px 6px 0 0; transform-origin: bottom; animation: dsh-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(var(--i) * 70ms); transition: filter var(--transition); }
+.dsh-bars > div:hover span { filter: brightness(1.12); }
+.dsh-bars small { font-size: 0.72rem; color: var(--color-text-muted); }
+.dsh-div { margin-bottom: 0.65rem; }
+.dsh-div p { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.25rem; font-size: 0.84rem; }
+.dsh-div u { display: block; height: 8px; border-radius: 99px; background: #eceaf0; text-decoration: none; overflow: hidden; }
+.dsh-div s { display: block; height: 100%; border-radius: 99px; text-decoration: none; transform-origin: left; animation: dsh-fill 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(var(--i) * 90ms); }
+.dsh-rec { display: flex; align-items: center; gap: 0.7rem; min-height: 52px; padding: 0.4rem 0.3rem; border-top: 1px solid #eceaf0; color: inherit; text-decoration: none; border-radius: 8px; animation: dsh-in 0.5s ease backwards; animation-delay: calc(var(--i) * 80ms); transition: background var(--transition); }
+.dsh-rec:first-of-type { border-top: 0; }
+.dsh-rec:hover { background: var(--color-hover, #f3f1f6); }
+.dsh-rec > div { flex: 1; min-width: 0; }
+.dsh-rec p { margin: 0; font-size: 0.9rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dsh-rec small { color: var(--color-text-muted); font-size: 0.78rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dsh-av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 0.75rem; font-weight: 600; }
+.dsh-tag { flex: none; font-size: 0.72rem; padding: 2px 9px; border-radius: 99px; background: #eceaf0; color: var(--color-text-muted); }
+.dsh-tag.is-new { background: #E24B4A; color: #fff; }
+.dsh-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.dsh-quick a { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.75rem; border-radius: 10px; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: transform var(--transition), filter var(--transition); }
+.dsh-quick a:hover { transform: translateY(-3px); filter: brightness(1.1); }
+.dsh-check { list-style: none; margin: 0; padding: 0; }
+.dsh-check li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; min-height: 40px; border-top: 1px solid #eceaf0; font-size: 0.86rem; }
+.dsh-check li:first-child { border-top: 0; }
+.dsh-check b, .dsh-check a { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; text-decoration: none; color: #fff; }
+.dsh-check .ok { background: #128C7E; }
+.dsh-check .todo { background: var(--color-accent); }
+.dsh-card { animation: dsh-in 0.55s ease backwards; animation-delay: calc(var(--i) * 90ms); }
+@keyframes dsh-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes dsh-grow { from { transform: scaleY(0); } }
+@keyframes dsh-fill { from { transform: scaleX(0); } }
+@keyframes dsh-pulse { 50% { opacity: 0.35; } }
+@media (max-width: 900px) { .dsh-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dsh-row { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .dsh *, .dsh-card { animation: none !important; transition: none !important; } .dsh-card:hover, .dsh-quick a:hover { transform: none; } }

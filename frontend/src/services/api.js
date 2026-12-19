@@ -116,6 +116,7 @@ export const api = {
   publicTargetDestinations: () => request('/public/target-destinations.php'),
 
   // Footer
+  dashboard: () => request('/dashboard/summary.php'),
   footer: () => request('/footer/get.php'),
   saveFooter: (payload) => post('/footer/save.php', payload),
 
