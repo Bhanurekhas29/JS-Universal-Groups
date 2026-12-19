@@ -207,7 +207,7 @@ INSERT INTO realestate_form_settings (id, heading, subtitle, name_label, name_hi
 VALUES (1, 'Request a Coimbatore Property Consultation', 'Share your preferred Coimbatore locality and budget with our Renita Realtors team.', 'Full Name', 'Your full name', 'WhatsApp / Phone Number', '+91 or +971 number', 'Preferred Coimbatore Property Type', 'Email Address', 'you@example.com', 'Send Property Enquiry', 'Thank you!', 'Your property enquiry has been received. Thank you for your interest in Renita Realtors.', 'Submit another enquiry')
 ON DUPLICATE KEY UPDATE id = id;
 DELETE FROM realestate_form_types;
-INSERT INTO realestate_form_types (label, visible, sort_order) VALUES ('Coimbatore Residential Villas (Saravanampatti / Kalapatti)', 1, 1);
+INSERT INTO realestate_form_types (label, visible, sort_order) VALUES ('Residential Villas', 1, 1), ('Approved Plots', 1, 2), ('Commercial & Land', 1, 3);
 
 -- About hero (from the approved design; edited in Admin > Pages > About > Hero)
 INSERT INTO about_hero_settings (id, pill, heading, paragraph, photo, photo_alt)
