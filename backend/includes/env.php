@@ -18,5 +18,9 @@ function load_env(string $path): void
 
 function env(string $key, $default = null)
 {
-    return $_ENV[$key] ?? $default;
+    if (isset($_ENV[$key])) {
+        return $_ENV[$key];
+    }
+    $v = getenv($key); // real environment variables (hosting dashboards such as Render)
+    return $v !== false ? $v : $default;
 }

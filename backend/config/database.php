@@ -17,11 +17,17 @@ function db(): PDO
         env('DB_NAME', 'js_groups_db')
     );
 
-    $pdo = new PDO($dsn, env('DB_USER', 'root'), env('DB_PASS', ''), [
+    $opts = [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,
-    ]);
+    ];
+    // Hosted databases (for example TiDB Cloud) require an encrypted connection: set DB_SSL=1
+    if (env('DB_SSL', '0') === '1') {
+        $opts[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt';
+        $opts[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+    }
+    $pdo = new PDO($dsn, env('DB_USER', 'root'), env('DB_PASS', ''), $opts);
 
     return $pdo;
 }
