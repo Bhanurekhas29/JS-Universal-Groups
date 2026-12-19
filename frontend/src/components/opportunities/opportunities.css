@@ -1,0 +1,59 @@
+/* Overseas Jobs: "Available Job Opportunities". Colours and fonts come from styles/theme.css variables. */
+.jo { position: relative; overflow: hidden; background: var(--color-background); }
+.jo-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: saturate(0.8); }
+.jo--photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(245, 243, 246, 0.74) 0%, rgba(245, 243, 246, 0.84) 40%, rgba(245, 243, 246, 0.8) 100%); }
+.jo-wrap { position: relative; z-index: 2; width: 100%; max-width: 1480px; margin: 0 auto; padding: 3rem 1rem 3.4rem; }
+
+.jo-head { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.6rem; }
+.jo-title { margin: 0 0 0.5rem; font-size: clamp(1.55rem, 5vw, 2.25rem); font-weight: 600; color: var(--color-text); text-wrap: balance; }
+.jo-sub { margin: 0; font-size: 1.05rem; line-height: 1.6; color: var(--color-text); }
+.jo-count { margin: 0; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.9rem; color: var(--color-text); }
+
+.jo-filter { margin-bottom: 1.8rem; }
+.jo-chips { display: flex; gap: 0.6rem; overflow-x: auto; padding: 0.2rem 0.1rem 0.6rem; scroll-snap-type: x proximity; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.jo-chip { flex: 0 0 auto; scroll-snap-align: start; min-height: 46px; padding: 0 1.3rem; font: inherit; font-weight: 500; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer; transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition); }
+.jo-chip:hover { border-color: var(--color-accent); transform: translateY(-2px); }
+.jo-chip.is-on { color: #fff; background: var(--color-primary); border-color: var(--color-primary); }
+.jo-chip:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.jo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.jo-card { display: flex; flex-direction: column; padding: 1.5rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; }
+.jo-card.reveal.is-in { transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; transition-delay: 0ms !important; }
+.jo-card.reveal.is-in:hover { transform: translateY(-6px); border-color: var(--color-accent); box-shadow: 0 16px 34px rgba(7, 24, 48, 0.16); }
+.jo-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 1rem; }
+.jo-icon { display: inline-flex; color: var(--color-accent); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.jo-card:hover .jo-icon { transform: scale(1.18) rotate(-6deg); }
+.jo-tag { padding: 0.25rem 0.8rem; font-size: 0.82rem; font-weight: 600; color: var(--color-text); background: color-mix(in srgb, var(--color-accent) 18%, #fff); border-radius: 999px; }
+.jo-name { margin: 0 0 0.7rem; font-family: var(--font-main); font-size: 1.3rem; font-weight: 600; line-height: 1.3; color: var(--color-text); }
+.jo-where { margin: 0 0 0.9rem; font-size: 0.92rem; line-height: 1.55; color: var(--color-text-muted); }
+.jo-desc { flex: 1; margin: 0 0 1.3rem; line-height: 1.65; color: var(--color-text-muted); }
+.jo-foot { margin-top: auto; padding-top: 1.2rem; border-top: 1px solid var(--color-border); }
+.jo-btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1rem; font-weight: 600; color: #fff; text-align: center; text-decoration: none; background: var(--color-primary); border-radius: var(--radius); transition: background var(--transition), transform var(--transition), box-shadow var(--transition); }
+.jo-btn:hover { background: var(--color-secondary); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(7, 24, 48, 0.25); }
+.jo-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.jo-empty { margin: 2rem 0; padding: 2rem 1rem; text-align: center; color: var(--color-text-muted); background: var(--color-surface); border: 1px dashed var(--color-border); border-radius: 14px; }
+
+.jo-more { display: flex; justify-content: center; margin-top: 1.8rem; }
+.jo-morebtn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1.6rem; font: inherit; font-weight: 700; color: var(--color-primary); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer; transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition); }
+.jo-morebtn:hover { border-color: var(--color-accent); box-shadow: 0 8px 20px rgba(7, 24, 48, 0.12); transform: translateY(-2px); }
+.jo-morebtn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.jo-morebtn svg { transition: transform 0.3s ease; }
+.jo-morebtn svg.is-up { transform: rotate(180deg); }
+
+@media (min-width: 640px) {
+  .jo-wrap { padding: 3.6rem 1.6rem 4rem; }
+  .jo-grid { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  .jo-chips { flex-wrap: wrap; overflow: visible; }
+}
+@media (min-width: 900px) {
+  .jo-head { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+  .jo-count { margin-top: 0.8rem; }
+}
+@media (min-width: 1024px) {
+  .jo-wrap { padding: 4.4rem 2.5rem 5rem; }
+  .jo-grid { grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jo-card, .jo-icon, .jo-chip, .jo-btn, .jo-morebtn, .jo-morebtn svg { transition: none !important; }
+  .jo-card:hover .jo-icon { transform: none; }
+}

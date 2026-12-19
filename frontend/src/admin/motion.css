@@ -1,0 +1,26 @@
+/* Admin panel: soft page change and small hover effects. Switched off by "reduce motion" (also by the global rule in theme.css). */
+.admin-page-in { animation: admin-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes admin-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.ac-card { transition: box-shadow 0.25s ease, border-color 0.25s ease; }
+.ac-card:hover { border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border)); box-shadow: 0 8px 22px rgba(7, 24, 48, 0.08); }
+.ac-table tbody tr { transition: background 0.2s ease; }
+.tb-btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+.tb-btn:hover:not(:disabled) { box-shadow: 0 6px 14px rgba(7, 24, 48, 0.18); }
+.ac-iconbtn { transition: transform 0.2s ease, background 0.2s ease; }
+.ac-iconbtn:hover:not(:disabled) { transform: translateY(-2px); }
+.ac-tab { transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+.ac-tab:hover:not(.is-active) { transform: translateX(3px); }
+.hm-panel:not([hidden]) { animation: admin-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-page-in, .hm-panel:not([hidden]) { animation: none; }
+  .ac-card, .ac-table tbody tr, .ac-iconbtn, .ac-tab { transition: none; }
+  .ac-iconbtn:hover:not(:disabled), .ac-tab:hover:not(.is-active), .tb-btn:active:not(:disabled) { transform: none; }
+}
+
+/* "View website" icon: only the arrow nudges out of the box, slowly. The tooltip comes from .tb-tip. */
+a.tb-icon.tb-tip[data-tip="View website"] .tb-arrow { animation: tb-nudge 2.6s ease-in-out infinite; }
+a.tb-icon.tb-tip[data-tip="View website"]:hover .tb-arrow, a.tb-icon.tb-tip[data-tip="View website"]:focus-visible .tb-arrow { animation-play-state: paused; }
+@keyframes tb-nudge { 0%, 55%, 100% { transform: translate(0, 0); } 75% { transform: translate(2.2px, -2.2px); } }
+@media (prefers-reduced-motion: reduce) { a.tb-icon.tb-tip[data-tip="View website"] .tb-arrow { animation: none; } }

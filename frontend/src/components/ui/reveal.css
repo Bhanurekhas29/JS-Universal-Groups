@@ -1,0 +1,14 @@
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Variants: different ways of coming into view. The visible state (.is-in) always ends at normal. */
+.reveal--left { transform: translateX(-48px); }
+.reveal--right { transform: translateX(48px); }
+.reveal--zoom { transform: scale(0.88); }
+.reveal--flip { transform: perspective(700px) rotateX(22deg) translateY(24px); transform-origin: 50% 100%; }
+.reveal--blur { transform: translateY(14px); filter: blur(8px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease; }
+.reveal--blur.is-in { filter: none; }
+@media (prefers-reduced-motion: reduce) { .reveal--blur { filter: none; } }

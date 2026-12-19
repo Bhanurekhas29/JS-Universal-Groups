@@ -1,0 +1,47 @@
+/* Home "In-Demand Job Categories" section. Colours and fonts come from styles/theme.css variables. */
+.jc { position: relative; overflow: hidden; background: var(--color-background); }
+.jc-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: saturate(0.85); }
+.jc--photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(245, 243, 246, 0.82) 0%, rgba(245, 243, 246, 0.6) 55%, rgba(245, 243, 246, 0.5) 100%); }
+.jc-wrap { position: relative; z-index: 2; width: 100%; max-width: 1480px; margin: 0 auto; padding: 3rem 1rem 3.4rem; }
+
+.jc-head { display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2rem; }
+.jc-title { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 5vw, 2.25rem); font-weight: 600; color: var(--color-text); text-wrap: balance; }
+.jc-para { margin: 0; max-width: 70ch; font-size: 1.05rem; line-height: 1.7; color: var(--color-text); }
+.jc-btn { position: relative; overflow: hidden; align-self: flex-start; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1.5rem; font-weight: 700; color: var(--color-primary); text-decoration: none; white-space: nowrap; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; box-shadow: 0 4px 14px rgba(7, 24, 48, 0.1); transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
+.jc-btn svg { transition: transform var(--transition); }
+.jc-btn:hover { transform: translateY(-2px); border-color: var(--color-accent); box-shadow: 0 10px 24px rgba(7, 24, 48, 0.18); }
+.jc-btn:hover svg { transform: translateX(4px); }
+.jc-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.jc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.jc-card { padding: 1.5rem 1.5rem 1.6rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; }
+.jc-card.reveal.is-in { transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; transition-delay: 0ms !important; }
+.jc-card.reveal.is-in:hover { transform: translateY(-6px); border-color: var(--color-accent); box-shadow: 0 16px 34px rgba(7, 24, 48, 0.16); }
+.jc-icon { display: inline-flex; margin-bottom: 0.9rem; color: var(--color-accent); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.jc-card:hover .jc-icon { transform: scale(1.18) rotate(-6deg); }
+.jc-name { margin: 0 0 0.6rem; font-family: var(--font-main); font-size: 1.2rem; font-weight: 600; color: var(--color-text); }
+.jc-desc { margin: 0; line-height: 1.6; color: var(--color-text-muted); }
+
+.jc-more { display: flex; justify-content: center; margin-top: 1.8rem; }
+.jc-morebtn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1.6rem; font: inherit; font-weight: 700; color: var(--color-primary); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer; transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition); }
+.jc-morebtn:hover { border-color: var(--color-accent); box-shadow: 0 8px 20px rgba(7, 24, 48, 0.12); transform: translateY(-2px); }
+.jc-morebtn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.jc-morebtn svg { transition: transform 0.3s ease; }
+.jc-morebtn svg.is-up { transform: rotate(180deg); }
+
+@media (min-width: 640px) {
+  .jc-wrap { padding: 3.6rem 1.6rem 4rem; }
+  .jc-grid { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+}
+@media (min-width: 900px) {
+  .jc-head { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 2rem; }
+  .jc-btn { align-self: flex-start; margin-top: 0.4rem; }
+}
+@media (min-width: 1024px) {
+  .jc-wrap { padding: 4.4rem 2.5rem 5rem; }
+  .jc-grid { grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jc-card, .jc-icon, .jc-btn, .jc-btn svg, .jc-morebtn, .jc-morebtn svg { transition: none !important; }
+  .jc-card:hover .jc-icon { transform: none; }
+}

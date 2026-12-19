@@ -1,0 +1,25 @@
+/* About page: hero. Colours and fonts come from styles/theme.css variables. */
+.ah { background: var(--color-primary); color: #fff; overflow: hidden; }
+.ah-wrap { width: 100%; max-width: 1480px; margin: 0 auto; padding: 2.6rem 1rem 3rem; display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+.ah-pill { display: inline-block; padding: 0.45rem 1rem; border-radius: 999px; background: var(--color-accent); color: var(--color-primary); font-size: 0.9rem; font-weight: 600; }
+.ah-title { margin: 1.2rem 0 1.1rem; font-size: clamp(1.9rem, 7vw, 3.1rem); font-weight: 600; line-height: 1.15; color: #fff; text-wrap: balance; }
+.ah-para { margin: 0; max-width: 62ch; font-size: 1.08rem; line-height: 1.75; color: rgba(255, 255, 255, 0.9); }
+.ah-photo { margin: 0; aspect-ratio: 11 / 6; overflow: hidden; border: 1px solid var(--color-accent); border-radius: 18px; background: var(--color-secondary); }
+.ah-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+.ah-photo:hover img { transform: scale(1.05); }
+
+.ah-pill, .ah-title, .ah-para { animation: ah-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ah-pill { animation-delay: 0.05s; }
+.ah-title { animation-delay: 0.15s; }
+.ah-para { animation-delay: 0.28s; }
+.ah-photo { animation: ah-slide 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
+@keyframes ah-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes ah-slide { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 640px) { .ah-wrap { padding: 3.2rem 1.6rem 3.6rem; } }
+@media (min-width: 1024px) { .ah-wrap { grid-template-columns: 1fr 1fr; gap: 3rem; padding: 4.4rem 2.5rem 4.8rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .ah-pill, .ah-title, .ah-para, .ah-photo { animation: none !important; }
+  .ah-photo img { transition: none !important; }
+  .ah-photo:hover img { transform: none; }
+}

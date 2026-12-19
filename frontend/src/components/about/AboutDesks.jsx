@@ -1,0 +1,51 @@
+import { useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { useAboutDesksData } from '../../context/useAboutDesksData.js';
+import Reveal from '../ui/Reveal.jsx';
+import './about-desks.css';
+
+export default function AboutDesks() {
+  const data = useAboutDesksData();
+  const [shown, setShown] = useState(0);
+  const ref = useRef(null);
+  if (!data || data.cards.length === 0) return null;
+
+  const step = data.initial_count || 4;
+  const visibleCount = Math.max(step, shown);
+  const expanded = visibleCount >= data.cards.length;
+  const onToggle = () => {
+    if (expanded) {
+      setShown(step);
+      ref.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    } else {
+      setShown(visibleCount + step);
+    }
+  };
+
+  return (
+    <section className="ad" ref={ref} aria-label="Our desks">
+      <div className="ad-wrap">
+        <ul className="ad-grid">
+          {data.cards.slice(0, visibleCount).map((c, i) => (
+            <Reveal as="li" key={`${i}-${c.title}`} delay={(i % 2) * 100} className="ad-card">
+              {c.label && <p className="ad-label">{c.label}</p>}
+              <h2 className="ad-title">{c.title}</h2>
+              {c.description && <p className="ad-desc">{c.description}</p>}
+              {c.number && (c.href
+                ? <a className="ad-wa" href={c.href} target="_blank" rel="noopener noreferrer">WhatsApp: {c.number}</a>
+                : <p className="ad-wa">WhatsApp: {c.number}</p>)}
+            </Reveal>
+          ))}
+        </ul>
+        {data.cards.length > step && (
+          <div className="ad-more">
+            <button type="button" className="ad-morebtn" onClick={onToggle} aria-expanded={expanded}>
+              {expanded ? data.less_label : data.more_label}
+              <ChevronDown size={18} aria-hidden="true" className={expanded ? 'is-up' : ''} />
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,27 @@
+/* About page: desk cards. Colours and fonts come from styles/theme.css variables. */
+.ad { background: var(--color-background); }
+.ad-wrap { width: 100%; max-width: 1480px; margin: 0 auto; padding: 2.6rem 1rem 3rem; }
+.ad-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+.ad-card { padding: 1.6rem 1.4rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 20px; }
+.ad-card.reveal.is-in { transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; transition-delay: 0ms !important; }
+.ad-card.reveal.is-in:hover { transform: translateY(-6px); border-color: var(--color-accent); box-shadow: 0 16px 34px rgba(7, 24, 48, 0.14); }
+.ad-label { margin: 0 0 0.9rem; font-size: 0.86rem; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; color: color-mix(in srgb, var(--color-accent) 55%, #000); }
+.ad-title { margin: 0 0 0.8rem; font-size: clamp(1.55rem, 5vw, 2.25rem); font-weight: 600; line-height: 1.25; color: var(--color-text); }
+.ad-desc { margin: 0 0 1.2rem; max-width: 52ch; line-height: 1.7; color: var(--color-text-muted); }
+.ad-wa { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 1.05rem; font-weight: 700; color: var(--color-primary); text-decoration: none; overflow-wrap: anywhere; }
+a.ad-wa { background-image: linear-gradient(var(--color-accent), var(--color-accent)); background-repeat: no-repeat; background-position: 0 85%; background-size: 0 2px; transition: background-size 0.3s ease, color var(--transition); }
+a.ad-wa:hover { background-size: 100% 2px; color: var(--color-secondary); }
+a.ad-wa:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.ad-more { display: flex; justify-content: center; margin-top: 1.6rem; }
+.ad-morebtn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1.6rem; font: inherit; font-weight: 700; color: var(--color-primary); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer; transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition); }
+.ad-morebtn:hover { border-color: var(--color-accent); box-shadow: 0 8px 20px rgba(7, 24, 48, 0.12); transform: translateY(-2px); }
+.ad-morebtn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.ad-morebtn svg { transition: transform 0.3s ease; }
+.ad-morebtn svg.is-up { transform: rotate(180deg); }
+
+@media (min-width: 640px) { .ad-wrap { padding: 3.2rem 1.6rem 3.6rem; } .ad-card { padding: 2rem 2.4rem 2.2rem; } }
+@media (min-width: 900px) { .ad-grid { grid-template-columns: repeat(2, 1fr); gap: 2.4rem; } .ad-wrap { padding: 4.4rem 2.5rem 4.8rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .ad-card, .ad-wa, .ad-morebtn, .ad-morebtn svg { transition: none !important; }
+}

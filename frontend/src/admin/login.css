@@ -1,0 +1,230 @@
+/* Admin login: white card over a photo (mock-up B2), expressive animation.
+   Colors and fonts come from styles/theme.css. */
+
+.lg-page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 1rem;
+  overflow: hidden;
+  background-color: var(--color-primary);
+}
+
+/* Photo with navy tint; slowly zooms for a lively feel */
+.lg-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: lg-bg-zoom 24s ease-in-out infinite alternate;
+}
+.lg-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(7, 24, 48, 0.45), rgba(7, 24, 48, 0.6));
+}
+.lg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+.lg-glow--gold { width: min(340px, 70vw); height: min(340px, 70vw); background: var(--color-accent); opacity: 0.28; top: -90px; right: -60px; animation: lg-float-a 14s ease-in-out infinite; }
+.lg-glow--teal { width: min(300px, 60vw); height: min(300px, 60vw); background: var(--color-accent-2); opacity: 0.3; bottom: -100px; left: 8%; animation: lg-float-b 17s ease-in-out infinite; }
+
+/* Card */
+.lg-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem 1.5rem 1.5rem;
+  border-radius: 20px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  animation: lg-card-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.lg-card.is-shaking { animation: lg-shake 0.5s ease; }
+
+.lg-head { text-align: center; }
+.lg-logo {
+  width: 150px;
+  height: auto;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  background: var(--color-primary);
+  border-radius: 12px;
+  border: 1px solid var(--color-accent);
+  animation: lg-pop 0.7s 0.15s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.lg-name { font-size: 1.4rem; margin: 0.6rem 0 0; animation: lg-rise 0.6s 0.3s ease both; }
+.lg-tagline { margin: 0.1rem 0 0.7rem; font-size: 0.8rem; color: var(--color-text-muted); animation: lg-rise 0.6s 0.38s ease both; }
+.lg-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  color: var(--color-accent-2);
+  background: rgba(18, 140, 126, 0.12);
+  border: 1px solid var(--color-accent-2);
+  padding: 0.35rem 0.8rem;
+  border-radius: 99px;
+  animation: lg-rise 0.6s 0.46s ease both;
+}
+
+.lg-title { font-size: 1.6rem; text-align: center; margin: 1.1rem 0 0.2rem; }
+.lg-sub { text-align: center; color: var(--color-text-muted); font-size: 0.85rem; margin: 0 0 0.4rem; }
+
+/* Staggered entrance for form items */
+.lg-rise { animation: lg-rise 0.6s ease both; }
+.lg-form > :nth-child(1) { animation-delay: 0.5s; }
+.lg-form > :nth-child(2) { animation-delay: 0.56s; }
+.lg-form > :nth-child(3) { animation-delay: 0.62s; }
+.lg-form > :nth-child(4) { animation-delay: 0.68s; }
+.lg-form > :nth-child(5) { animation-delay: 0.74s; }
+.lg-form > :nth-child(6) { animation-delay: 0.8s; }
+.lg-form > :nth-child(7) { animation-delay: 0.86s; }
+
+/* Fields */
+.lg-field { margin-top: 0.9rem; display: flex; flex-direction: column; }
+.lg-field label { font-size: 0.78rem; font-weight: 600; margin-bottom: 0.35rem; }
+.lg-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.lg-field input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(201, 154, 46, 0.28);
+  transform: translateY(-1px);
+}
+.lg-field input[aria-invalid='true'] { border-color: var(--color-error); }
+.lg-pw { position: relative; }
+.lg-pw input { padding-right: 3rem; }
+.lg-eye {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: color var(--transition);
+}
+.lg-eye:hover, .lg-eye:focus-visible { color: var(--color-accent-2); outline: none; }
+.lg-err { color: var(--color-error); font-size: 0.78rem; margin-top: 0.3rem; }
+
+.lg-alert, .lg-success {
+  border-radius: var(--radius);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  margin-top: 0.8rem;
+  animation: lg-rise 0.3s ease both;
+}
+.lg-alert { background: var(--color-error-bg); border: 1px solid var(--color-error); color: var(--color-error); }
+.lg-success { background: rgba(18, 140, 126, 0.12); border: 1px solid var(--color-accent-2); color: var(--color-accent-2); }
+
+.lg-row { display: flex; justify-content: flex-end; margin-top: 0.4rem; }
+.lg-row--center { justify-content: center; margin-top: 1rem; }
+.lg-link {
+  min-height: 44px;
+  padding: 0 0.25rem;
+  background: none;
+  border: 0;
+  color: var(--color-secondary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+.lg-link:hover, .lg-link:focus-visible { opacity: 0.8; text-decoration: underline; outline: none; }
+
+/* Button */
+.lg-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: var(--radius);
+  background: var(--color-secondary);
+  color: var(--color-text-on-dark);
+  font-weight: 700;
+  cursor: pointer;
+  border: 0;
+  box-shadow: 0 8px 22px rgba(26, 43, 76, 0.35);
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+/* Soft light sweep (same idea as the vetriitsystems.com badge): a wide, see-through
+   band slides across, then rests for most of the cycle. */
+.lg-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.32) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+  animation: lg-shine 4.5s ease-in-out 1s infinite;
+}
+.lg-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(26, 43, 76, 0.5); }
+.lg-btn:disabled::after { animation: none; opacity: 0; }
+.lg-btn:active:not(:disabled) { transform: translateY(0); }
+.lg-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.lg-btn:disabled { opacity: 0.75; cursor: progress; }
+
+.lg-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: var(--color-text-on-dark);
+  animation: lg-spin 0.7s linear infinite;
+}
+.lg-spinner--lg { width: 36px; height: 36px; border-color: rgba(255, 255, 255, 0.3); border-top-color: var(--color-accent); border-width: 3px; position: relative; z-index: 1; }
+
+@media (min-width: 480px) {
+  .lg-card { padding: 2.25rem 2.25rem 1.75rem; }
+}
+
+@keyframes lg-card-in { from { opacity: 0; transform: translateY(30px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes lg-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+@keyframes lg-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes lg-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-10px); }
+  30% { transform: translateX(9px); }
+  45% { transform: translateX(-7px); }
+  60% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+@keyframes lg-spin { to { transform: rotate(360deg); } }
+@keyframes lg-shine { 0% { transform: translateX(-120%); } 35%, 100% { transform: translateX(120%); } }
+@keyframes lg-bg-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+@keyframes lg-float-a { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-60px, 50px); } }
+@keyframes lg-float-b { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(70px, -40px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-bg, .lg-glow, .lg-btn::after { animation: none !important; }
+  .lg-card, .lg-logo, .lg-name, .lg-tagline, .lg-badge, .lg-rise { animation: none !important; opacity: 1; transform: none; }
+  .lg-card.is-shaking { animation: none !important; outline: 2px solid var(--color-error); }
+}

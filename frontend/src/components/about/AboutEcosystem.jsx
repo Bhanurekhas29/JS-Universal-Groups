@@ -1,0 +1,52 @@
+import { useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { useAboutEcoData } from '../../context/useAboutEcoData.js';
+import { JobIcon } from '../../config/jobIcons.jsx';
+import Reveal from '../ui/Reveal.jsx';
+import './about-eco.css';
+
+export default function AboutEcosystem() {
+  const data = useAboutEcoData();
+  const [shown, setShown] = useState(0);
+  const ref = useRef(null);
+  if (!data || (!data.heading && data.cards.length === 0)) return null;
+
+  const step = data.initial_count || 6;
+  const visibleCount = Math.max(step, shown);
+  const expanded = visibleCount >= data.cards.length;
+  const onToggle = () => {
+    if (expanded) {
+      setShown(step);
+      ref.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    } else {
+      setShown(visibleCount + step);
+    }
+  };
+
+  return (
+    <section className="ae" ref={ref} aria-labelledby="ae-title">
+      <div className="ae-wrap">
+        <Reveal><h2 id="ae-title" className="ae-title">{data.heading}</h2></Reveal>
+        {data.cards.length > 0 && (
+          <ul className="ae-grid">
+            {data.cards.slice(0, visibleCount).map((c, i) => (
+              <Reveal as="li" key={`${i}-${c.title}`} delay={(i % 3) * 90} className="ae-card">
+                <span className="ae-icon"><JobIcon name={c.icon} size={36} strokeWidth={2} /></span>
+                <h3 className="ae-name">{c.title}</h3>
+                {c.description && <p className="ae-desc">{c.description}</p>}
+              </Reveal>
+            ))}
+          </ul>
+        )}
+        {data.cards.length > step && (
+          <div className="ae-more">
+            <button type="button" className="ae-morebtn" onClick={onToggle} aria-expanded={expanded}>
+              {expanded ? data.less_label : data.more_label}
+              <ChevronDown size={18} aria-hidden="true" className={expanded ? 'is-up' : ''} />
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

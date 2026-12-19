@@ -1,0 +1,72 @@
+/* Home "Divisions" section. Colours and fonts come from styles/theme.css variables. */
+.dv { position: relative; overflow: hidden; background: var(--color-background); }
+.dv-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 1; filter: saturate(0.85); }
+.dv--photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(245, 243, 246, 0.82) 0%, rgba(245, 243, 246, 0.6) 55%, rgba(245, 243, 246, 0.5) 100%); }
+.dv-wrap { position: relative; z-index: 2; width: 100%; max-width: 1480px; margin: 0 auto; padding: 3rem 1rem 3.4rem; }
+
+.dv-head { max-width: 1180px; margin-bottom: 2rem; }
+.dv-title { margin: 0 0 0.8rem; font-size: clamp(1.55rem, 5vw, 2.25rem); font-weight: 600; color: var(--color-text); text-wrap: balance; }
+.dv-para { margin: 0; max-width: 1180px; font-size: 1.05rem; line-height: 1.75; color: var(--color-text-muted); }
+
+.dv-grid { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
+.dv-card { display: flex; flex-direction: column; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; box-shadow: 0 6px 22px rgba(7, 24, 48, 0.08); }
+/* keep the reveal fade, and add the hover lift once shown */
+.dv-card.reveal.is-in { transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease, box-shadow 0.35s ease; transition-delay: 0ms !important; }
+.dv-card.reveal.is-in:hover { transform: translateY(-8px); box-shadow: 0 22px 46px rgba(7, 24, 48, 0.18); }
+
+.dv-img { aspect-ratio: 3 / 2; overflow: hidden; background: #e7e3ea; }
+.dv-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.dv-card:hover .dv-img img { transform: scale(1.08); }
+
+.dv-body { flex: 1; padding: 1.5rem 1.4rem 1.2rem; }
+.dv-label { margin: 0 0 0.9rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6b4a12; }
+.dv-card-title { margin: 0 0 0.9rem; font-size: clamp(1.35rem, 4vw, 1.7rem); font-weight: 600; line-height: 1.25; color: var(--color-text); }
+.dv-desc { margin: 0; line-height: 1.75; color: var(--color-text-muted); }
+
+.dv-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1rem; padding: 1rem 1.4rem 1.3rem; border-top: 1px solid var(--color-border); }
+.dv-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0 1.3rem; border-radius: var(--radius); background: var(--color-primary); color: #fff; font-weight: 600; text-decoration: none; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); }
+.dv-btn::after { content: ''; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-20deg); }
+.dv-btn:hover { background: var(--color-secondary); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(7, 24, 48, 0.3); }
+.dv-btn:hover::after { left: 130%; transition: left 0.7s ease; }
+.dv-btn svg { transition: transform var(--transition); }
+.dv-btn:hover svg { transform: translateX(4px); }
+.dv-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.dv-side { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.84rem; font-weight: 600; color: var(--color-text-muted); white-space: nowrap; }
+@media (min-width: 700px) { .dv-foot { flex-wrap: nowrap; gap: 0.6rem; } .dv-btn { padding: 0 1.1rem; white-space: nowrap; } .dv-side { font-size: 0.78rem; letter-spacing: -0.01em; } }
+
+/* Carousel (4 or more cards) */
+.dv-track { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 4px; padding: 12px 4px 30px; margin: -12px -4px -30px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.dv-track::-webkit-scrollbar { display: none; }
+.dv-track:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 14px; }
+.dv-slide { flex: 0 0 84%; scroll-snap-align: start; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.dv-slide:hover { transform: translateY(-8px); box-shadow: 0 22px 46px rgba(7, 24, 48, 0.18); }
+.dv-nav { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin-top: 2.2rem; }
+.dv-arrow { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--color-primary); background: var(--color-surface); color: var(--color-primary); cursor: pointer; transition: background var(--transition), color var(--transition), transform var(--transition), opacity var(--transition); }
+.dv-arrow:hover:not(:disabled) { background: var(--color-primary); color: #fff; transform: scale(1.06); }
+.dv-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+.dv-arrow:focus-visible, .dv-dot:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.dv-dots { display: flex; align-items: center; }
+.dv-dot { width: 32px; height: 44px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
+.dv-dot span { display: block; width: 9px; height: 9px; border-radius: 999px; background: #b9b2c2; transition: width 0.3s ease, background 0.3s ease; }
+.dv-dot.is-active span { width: 26px; background: var(--color-accent); }
+
+@media (min-width: 640px) {
+  .dv-wrap { padding: 3.6rem 1.6rem 4rem; }
+}
+@media (min-width: 768px) {
+  .dv-slide { flex-basis: calc((100% - 1.2rem) / 2); }
+  .dv-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .dv-grid--3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .dv-track { gap: 1.8rem; }
+  .dv-slide { flex-basis: calc((100% - 3.6rem) / 3); }
+  .dv-wrap { padding: 4.4rem 2.5rem 5rem; }
+  .dv-grid--3 { grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+  .dv-grid--2 { max-width: 980px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dv-card, .dv-slide, .dv-img img, .dv-btn, .dv-arrow, .dv-dot span { transition: none !important; }
+}
+/* Over a background photo the paragraph needs the stronger text colour to stay readable */
+.dv--photo .dv-para { color: var(--color-text); }

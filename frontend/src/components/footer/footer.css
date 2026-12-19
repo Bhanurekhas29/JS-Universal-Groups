@@ -1,0 +1,80 @@
+/* Public website footer. Colours/fonts come from styles/theme.css variables. */
+.pf { background: var(--color-primary); color: #fff; margin-top: auto; }
+.pf-wrap { width: 100%; max-width: 1480px; margin: 0 auto; padding: 3rem 1rem 1.2rem; }
+.pf-grid { display: grid; grid-template-columns: 1fr; gap: 2.2rem; }
+
+.pf-logo { display: inline-flex; align-items: center; gap: 0.8rem; color: var(--color-accent); text-decoration: none; transition: transform var(--transition); }
+.pf-logo:hover { transform: translateX(3px); }
+.pf-logo img { height: 66px; width: auto; max-width: 170px; object-fit: contain; padding: 4px 8px; box-sizing: border-box; background: var(--color-primary); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; }
+.pf-logo strong { display: block; font-family: var(--font-heading); font-size: 1.15rem; font-weight: 600; line-height: 1.2; }
+.pf-logo small { display: block; margin-top: 2px; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.pf-desc { margin: 1.1rem 0 0; max-width: 52ch; line-height: 1.75; color: #fff; }
+.pf-badges { list-style: none; margin: 1.2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pf-badge { padding: 0.36rem 0.62rem; border-radius: 999px; border: 1px solid var(--color-sandal-dark); background: var(--color-sandal); color: #fff; font-size: 0.78rem; font-weight: 600; white-space: nowrap; transition: transform var(--transition), box-shadow var(--transition), background var(--transition); }
+.pf-badge { position: relative; overflow: hidden; }
+.pf-badge::after { content: ''; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-20deg); }
+.pf-badge:hover::after { left: 130%; transition: left 0.7s ease; }
+.pf-badge:hover { transform: translateY(-2px); background: #9d7c52; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+
+.pf-title { margin: 0 0 1rem; font-family: var(--font-main); font-size: 1.15rem; font-weight: 600; color: var(--color-accent); }
+.pf-list { list-style: none; margin: 0; padding: 0; }
+.pf-list--two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.2rem; }
+.pf-link, .pf-text { display: flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; }
+.pf-text { min-height: 38px; }
+.pf-link { position: relative; width: fit-content; transition: color var(--transition), transform var(--transition); }
+.pf-link::after { content: ''; position: absolute; left: 0; bottom: 8px; width: 0; height: 1px; background: var(--color-accent); transition: width 0.3s ease; }
+.pf-link:hover { color: var(--color-accent); transform: translateX(4px); }
+.pf-link:hover::after { width: 100%; }
+.pf-link:focus-visible, .pf-num:focus-visible, .pf-mail:focus-visible, 
+.pf-contacts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+.pf-office { display: flex; align-items: flex-start; gap: 0.75rem; }
+.pf-ico { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(201, 154, 46, 0.14); color: var(--color-accent); transition: background var(--transition), transform var(--transition); }
+.pf-office:hover .pf-ico { background: rgba(201, 154, 46, 0.28); transform: scale(1.08); }
+.pf-office-text { flex: 1; min-width: 0; }
+.pf-num { display: inline-flex; align-items: center; min-height: 34px; font-weight: 600; letter-spacing: 0.02em; color: #fff; text-decoration: none; transition: color var(--transition); }
+.pf-num:hover, .pf-mail:hover { color: var(--color-accent); }
+.pf-office small { display: block; margin-top: -2px; font-size: 0.82rem; color: #fff; }
+.pf-mail { display: inline-flex; align-items: center; min-height: 34px; color: #fff; text-decoration: none; overflow-wrap: anywhere; transition: color var(--transition); }
+.pf-hours { display: inline-flex; align-items: center; min-height: 34px; color: #fff; }
+
+.pf-bottom { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 2.4rem; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.9rem; }
+.pf-bottom p { margin: 0; color: #fff; }
+.pf-creditrow { margin-top: 0.6rem; padding-top: 0.2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; font-size: 0.85rem; }
+.pf-credit { margin: 0; color: #fff; }
+.pf-credit a { display: inline-block; padding: 0.3rem 0.2rem; color: var(--color-accent); text-decoration: none; }
+.pf-credit a:hover { text-decoration: underline; }
+.pf-legal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.15rem; margin-left: -0.6rem; }
+.pf-dot { width: 6px; height: 6px; flex-shrink: 0; background: var(--color-accent); transform: rotate(45deg); }
+/* Legal links: pill shape with a shine sweep on hover (replaces the underline) */
+.pf-legal .pf-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.6rem; overflow: hidden; border-radius: 999px; transition: color var(--transition), background var(--transition); }
+.pf-legal .pf-link::after { content: ''; position: absolute; top: 0; bottom: auto; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-20deg); transition: none; }
+.pf-legal .pf-link:hover { transform: none; background: rgba(201, 154, 46, 0.14); }
+.pf-legal .pf-link:hover::after { left: 130%; width: 50%; transition: left 0.7s ease; }
+
+@media (min-width: 640px) {
+  .pf-wrap { padding: 3.4rem 1.6rem 1.4rem; }
+  .pf-grid { grid-template-columns: 1fr 1fr; gap: 2.4rem 2rem; }
+  .pf-brand { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .pf-wrap { padding: 3.6rem 2.5rem 1.4rem; }
+  .pf-grid { grid-template-columns: 1.55fr 0.8fr 1.25fr 1.4fr; gap: 2rem 2.6rem; }
+  .pf-brand { grid-column: auto; }
+  .pf-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf *, .pf-link, .pf-badge, .pf-badge::after, .pf-ico, .pf-legal .pf-link::after { transition: none !important; }
+  .pf-badge:hover, .pf-link:hover { transform: none; }
+}
+
+/* Social media icons (only the ones with a link) in each platform's own colour */
+.pf-social { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.pf-soc { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); transition: transform var(--transition), box-shadow var(--transition); }
+.pf-soc--youtube { background: #ff0000; }
+.pf-soc--facebook { background: #1877f2; }
+.pf-soc--instagram { background: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af); }
+.pf-soc--twitter { background: #000; }
+.pf-soc--linkedin { background: #0a66c2; }
+.pf-soc:hover, .pf-soc:focus-visible { transform: translateY(-4px) scale(1.08); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); outline: none; }
+.pf-soc:focus-visible { box-shadow: 0 0 0 3px rgba(201, 154, 46, 0.6); }
+@media (prefers-reduced-motion: reduce) { .pf-soc:hover, .pf-soc:focus-visible { transform: none; } }

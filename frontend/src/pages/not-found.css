@@ -1,0 +1,10 @@
+/* Page not found. Colours and fonts come from styles/theme.css variables. */
+.nf { display: flex; flex-direction: column; align-items: center; padding: 3.4rem 1rem 4rem; text-align: center; }
+.nf .ill { max-width: 240px; margin-bottom: 1.2rem; }
+.nf-title { margin: 0 0 0.6rem; font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 600; color: var(--color-text); animation: nf-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+.nf-text { margin: 0 0 1.6rem; max-width: 40ch; line-height: 1.7; color: var(--color-text-muted); animation: nf-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+.nf-btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1.6rem; font-weight: 600; color: #fff; background: var(--color-primary); border-radius: var(--radius); text-decoration: none; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); animation: nf-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
+.nf-btn:hover { background: var(--color-secondary); transform: translateY(-3px); box-shadow: 0 12px 26px rgba(7, 24, 48, 0.3); }
+.nf-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@keyframes nf-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nf-title, .nf-text, .nf-btn { animation: none; transition: none; } .nf-btn:hover { transform: none; } }

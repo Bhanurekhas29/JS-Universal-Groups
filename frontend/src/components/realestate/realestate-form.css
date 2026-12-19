@@ -1,0 +1,48 @@
+/* Real Estate page: consultation form. Colours and fonts come from styles/theme.css variables. */
+.ref { background: var(--color-background); scroll-margin-top: 80px; }
+.ref-card { width: calc(100% - 2rem); max-width: 1240px; margin: 0 auto; padding: 1.6rem 1.2rem 1.8rem; transform: translateY(0); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 20px; }
+.ref { padding: 2.6rem 0 3rem; }
+.ref-title { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 5vw, 2.25rem); font-weight: 600; color: var(--color-text); text-wrap: balance; }
+.ref-sub { margin: 0 0 1.6rem; max-width: 62ch; font-size: 1.05rem; line-height: 1.65; color: var(--color-text-muted); }
+
+.ref-form { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+.ref-field { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.ref-field label { font-weight: 600; color: var(--color-text); }
+.ref-field input, .ref-field select { width: 100%; min-height: 54px; padding: 0 1rem; font: inherit; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-text-muted); border-radius: 10px; transition: border-color var(--transition), box-shadow var(--transition); }
+.ref-field input::placeholder { color: var(--color-text-muted); opacity: 0.8; }
+.ref-field input:hover, .ref-field select:hover { border-color: var(--color-accent); }
+.ref-field input:focus-visible, .ref-field select:focus-visible { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 30%, transparent); }
+.ref-field [aria-invalid='true'] { border-color: var(--color-error); }
+.ref-select { position: relative; }
+.ref-select select { appearance: none; -webkit-appearance: none; padding-right: 3rem; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23596275' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 18px 18px; }
+.ref-error { margin: 0; font-size: 0.88rem; color: var(--color-error); }
+.ref-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.ref-actions { display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start; margin-top: 0.4rem; }
+.ref-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem; min-height: 56px; width: 100%; padding: 0 1.8rem; font: inherit; font-weight: 600; color: #fff; background: var(--color-primary); border: 0; border-radius: var(--radius); cursor: pointer; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); }
+.ref-btn:hover:not(:disabled) { background: var(--color-secondary); transform: translateY(-3px); box-shadow: 0 12px 26px rgba(7, 24, 48, 0.3); }
+.ref-btn:hover:not(:disabled) .ref-send { transform: translateX(4px); }
+.ref-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.ref-btn:disabled { opacity: 0.7; cursor: progress; }
+.ref-send { transition: transform 0.3s ease; }
+
+.ref-done { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.2rem; padding: 0.6rem 0; outline: none; animation: ref-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ref-done-icon { width: 200px; margin-bottom: 0.6rem; }
+.ref-done .ref-btn { margin-top: 0.4rem; }
+@keyframes ref-pop { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 640px) {
+  .ref-card { padding: 2.4rem 2.2rem 2.6rem; }
+  .ref-btn { width: auto; min-width: 260px; }
+}
+@media (min-width: 900px) {
+  .ref { padding: 3.6rem 0 4rem; }
+  .ref-card { padding: 3rem 3.1rem 3.1rem; }
+  .ref-form { grid-template-columns: 1fr 1fr; gap: 1.4rem 1.6rem; }
+  .ref-actions { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ref-done { animation: none; }
+  .ref-btn, .ref-send, .ref-field input, .ref-field select { transition: none !important; }
+  .ref-btn:hover:not(:disabled), .ref-btn:hover:not(:disabled) .ref-send { transform: none; }
+}

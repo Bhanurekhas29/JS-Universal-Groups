@@ -1,0 +1,3 @@
+<?php
+// Icon keys the admin can pick for a Job Categories card. The same keys are drawn by frontend/src/config/jobIcons.js.
+return ['truck', 'warehouse', 'forklift', 'package', 'car', 'bus', 'chef', 'utensils', 'coffee', 'soup', 'technical', 'wrench', 'hammer', 'plug', 'zap', 'flame', 'fan', 'hardhat', 'factory', 'cog', 'nurse', 'stethoscope', 'heart', 'pill', 'baby', 'hotel', 'store', 'building', 'cleaning', 'security', 'laptop', 'graduation', 'farm', 'tractor', 'shirt', 'scissors', 'paint', 'plane', 'ship', 'users', 'briefcase', 'cart', 'pickaxe', 'droplets', 'anchor', 'checklist', 'folder', 'clipboard', 'takeoff', 'filecheck', 'globe', 'stamp', 'handshake', 'handheart'];

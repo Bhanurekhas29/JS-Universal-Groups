@@ -1,0 +1,28 @@
+/* Home page motion. */
+/* Image blocks and cards: soft depth on hover for the destination and job cards (already lifted) */
+.td-card, .jc-card { will-change: transform; }
+.td-card.reveal.is-in:hover .td-name, .jc-card.reveal.is-in:hover .jc-name { color: var(--color-secondary); }
+
+
+/* Softer section edges on Home: the photo sections blend into their neighbours over a short distance */
+.dv-bg, .jc-bg, .dv--photo::before, .jc--photo::before { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); }
+
+/* Job category icons pop in with a spring once their card has come into view */
+.jc-card.reveal .jc-icon { transform: scale(0.3); opacity: 0; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s, opacity 0.4s ease 0.35s; }
+.jc-card.reveal.is-in .jc-icon { transform: none; opacity: 1; }
+.jc-card.reveal.is-in:hover .jc-icon { transform: scale(1.18); transition-delay: 0s; }
+
+/* Destination country names slide in a little after the card */
+.td-card.reveal .td-country { opacity: 0; transform: translateX(-12px); transition: opacity 0.5s ease 0.3s, transform 0.5s ease 0.3s; }
+.td-card.reveal.is-in .td-country { opacity: 1; transform: none; }
+
+/* Photo backgrounds drift slowly as you scroll (browsers that support scroll-driven animation) */
+@supports (animation-timeline: view()) {
+  .dv-bg, .jc-bg { inset: -50px 0; animation: home-drift linear both; animation-timeline: view(); }
+}
+@keyframes home-drift { from { transform: translateY(-32px); } to { transform: translateY(32px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .jc-card.reveal .jc-icon, .td-card.reveal .td-country { opacity: 1; transform: none; transition: none; }
+  .dv-bg, .jc-bg { animation: none; inset: 0; }
+}

@@ -1,0 +1,48 @@
+/* Real Estate page: Featured Coimbatore Portfolio. Colours and fonts come from styles/theme.css variables. */
+.rp { background: var(--color-background); }
+.rp-wrap { width: 100%; max-width: 1480px; margin: 0 auto; padding: 2.6rem 1rem 3rem; }
+.rp-head { display: grid; gap: 1.2rem; margin-bottom: 1.8rem; }
+.rp-title { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 5vw, 2.25rem); font-weight: 600; line-height: 1.2; color: var(--color-text); text-wrap: balance; }
+.rp-sub { margin: 0; max-width: 60ch; line-height: 1.7; color: var(--color-text-muted); }
+.rp-chips { display: flex; gap: 0.6rem; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -1rem; padding-inline: 1rem; scrollbar-width: none; }
+.rp-chips::-webkit-scrollbar { display: none; }
+.rp-chip { flex: 0 0 auto; min-height: 46px; padding: 0 1.3rem; font: inherit; font-weight: 600; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer; transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition); }
+.rp-chip:hover { border-color: var(--color-accent); transform: translateY(-2px); }
+.rp-chip.is-active { color: #fff; background: var(--color-primary); border-color: var(--color-primary); }
+.rp-chip:focus-visible, .rp-btn:focus-visible, .rp-morebtn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.rp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1.3rem; }
+.rp-card { display: flex; flex-direction: column; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; }
+.rp-card.reveal.is-in { transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; transition-delay: 0ms !important; }
+.rp-card.reveal.is-in:hover { transform: translateY(-6px); border-color: var(--color-accent); box-shadow: 0 16px 34px rgba(7, 24, 48, 0.14); }
+.rp-img { aspect-ratio: 11 / 5; overflow: hidden; background: var(--color-border); }
+.rp-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.rp-card:hover .rp-img img { transform: scale(1.06); }
+.rp-body { flex: 1; padding: 1.3rem 1.4rem 1.5rem; }
+.rp-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.9rem; }
+.rp-area { padding: 0.25rem 0.8rem; font-size: 0.85rem; font-weight: 600; color: color-mix(in srgb, var(--color-accent) 40%, #000); background: color-mix(in srgb, var(--color-accent) 16%, #fff); border-radius: 999px; }
+.rp-type { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.85rem; color: var(--color-text-muted); text-align: right; }
+.rp-name { margin: 0 0 0.7rem; font-family: var(--font-main); font-size: clamp(1.2rem, 4.2vw, 1.45rem); font-weight: 600; line-height: 1.3; color: var(--color-text); }
+.rp-desc { margin: 0; line-height: 1.7; color: var(--color-text-muted); }
+.rp-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 1.1rem 1.4rem; border-top: 1px solid var(--color-border); }
+.rp-price { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 600; color: var(--color-text); }
+.rp-btn { min-height: 46px; padding: 0 1.2rem; font: inherit; font-weight: 600; color: #fff; background: var(--color-primary); border: 0; border-radius: 10px; cursor: pointer; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); }
+.rp-btn:hover { background: var(--color-secondary); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(7, 24, 48, 0.25); }
+
+.rp-more { display: flex; justify-content: center; margin-top: 1.8rem; }
+.rp-morebtn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1.6rem; font: inherit; font-weight: 700; color: var(--color-primary); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; cursor: pointer; transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition); }
+.rp-morebtn:hover { border-color: var(--color-accent); box-shadow: 0 8px 20px rgba(7, 24, 48, 0.12); transform: translateY(-2px); }
+.rp-morebtn svg { transition: transform 0.3s ease; }
+.rp-morebtn svg.is-up { transform: rotate(180deg); }
+
+@media (min-width: 640px) { .rp-wrap { padding: 3.2rem 1.6rem 3.4rem; } .rp-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } .rp-chips { margin: 0; padding-inline: 2px; flex-wrap: wrap; overflow: visible; } }
+@media (min-width: 1024px) {
+  .rp-wrap { padding: 4.2rem 2.5rem 4.4rem; }
+  .rp-head { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: start; gap: 2rem; }
+  .rp-chips { justify-content: flex-end; }
+  .rp-grid { grid-template-columns: repeat(3, 1fr); gap: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-card, .rp-img img, .rp-chip, .rp-btn, .rp-morebtn, .rp-morebtn svg { transition: none !important; }
+  .rp-card:hover .rp-img img { transform: none; }
+}

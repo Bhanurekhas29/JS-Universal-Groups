@@ -1,0 +1,21 @@
+# Block access to secrets and internal folders
+<FilesMatch "^\.(env|git)">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|md)$">
+    Require all denied
+</FilesMatch>
+
+# Never serve dependencies or composer files
+<FilesMatch "^(composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/vendor/
+
+Options -Indexes
+
+# Never execute scripts inside the media folder
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^media/.*\.(php|phtml|phar)$ - [F,L]
+</IfModule>

@@ -1,0 +1,120 @@
+/* Public website header: top strip + main bar (sticky), WhatsApp desk menu, phone drawer.
+   Colours and fonts come from styles/theme.css variables. */
+
+.ph { position: sticky; top: 0; z-index: 50; background: var(--color-surface); transition: box-shadow var(--transition); }
+.ph.is-scrolled { box-shadow: 0 6px 24px rgba(7, 24, 48, 0.14); }
+.ph-wrap { width: 100%; max-width: 1480px; margin: 0 auto; padding: 0 1rem; }
+
+/* ---------- Top strip ---------- */
+.ph-strip { background: var(--color-primary); color: var(--color-text-on-dark); font-size: 0.9rem; }
+.ph-strip a { color: inherit; text-decoration: none; }
+.ph-strip-full { display: none; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 40px; }
+.ph-strip-left, .ph-strip-right { display: flex; align-items: center; gap: 1.6rem; min-width: 0; }
+.ph-strip-item { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; transition: color var(--transition); }
+.ph-strip-item svg { color: var(--color-accent); flex-shrink: 0; }
+a.ph-strip-item:hover { color: var(--color-accent); }
+a.ph-strip-item { font-family: var(--font-mono); font-size: 0.86em; letter-spacing: 0.01em; }
+
+.ph-strip-slim { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 44px; }
+.ph-strip-slim a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; transition: background var(--transition); }
+.ph-strip-slim a:hover, .ph-strip-slim a:active { background: rgba(255, 255, 255, 0.1); }
+.ph-strip-slim svg { color: var(--color-accent); }
+
+/* ---------- Main bar ---------- */
+.ph-main { border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
+.ph-main-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+.ph-brand { display: flex; align-items: center; gap: 0.75rem; color: var(--color-text); text-decoration: none; min-width: 0; }
+.ph-brand img { height: 56px; width: auto; max-width: 150px; object-fit: contain; padding: 4px 8px; box-sizing: border-box; background: var(--color-primary); border-radius: 12px; flex-shrink: 0; }
+.ph-brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.ph-brand-text strong { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-brand-text small { font-size: 0.72rem; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ph-nav { display: none; align-items: center; justify-content: center; gap: 2.4rem; }
+.ph-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 1rem; color: var(--color-text); text-decoration: none; transition: color var(--transition); }
+.ph-link::after { content: ''; position: absolute; left: 50%; bottom: 6px; width: 0; height: 2px; background: var(--color-accent); border-radius: 2px; transform: translateX(-50%); transition: width 0.25s ease; }
+.ph-link:hover::after, .ph-link.is-active::after { width: 100%; }
+.ph-link.is-active { font-weight: 700; }
+.ph-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+.ph-skel { width: 80px; }
+.ph-skel::before { content: ''; width: 100%; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #ece9ef, #f7f5f8, #ece9ef); background-size: 200% 100%; animation: ph-shimmer 1.2s linear infinite; }
+.ph-skel::after { display: none; }
+@keyframes ph-shimmer { to { background-position: -200% 0; } }
+
+.ph-actions { display: flex; align-items: center; gap: 0.5rem; }
+.ph-burger { width: 44px; height: 44px; display: inline-grid; place-items: center; background: none; border: 1px solid var(--color-border); border-radius: var(--radius); color: var(--color-secondary); cursor: pointer; transition: background var(--transition); }
+.ph-burger:hover { background: var(--color-hover); }
+.ph-burger:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* ---------- WhatsApp desk button ---------- */
+.ph-desk { position: relative; }
+.ph-wa { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 48px; padding: 0 1.3rem; border: 0; border-radius: var(--radius); background: var(--color-accent-2); color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer; box-shadow: 0 6px 16px rgba(18, 140, 126, 0.3); transition: transform var(--transition), box-shadow var(--transition), background var(--transition); }
+.ph-wa:hover { background: #0f7a6e; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(18, 140, 126, 0.4); }
+.ph-wa:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.ph-chev { transition: transform var(--transition); }
+.ph-chev.is-open { transform: rotate(180deg); }
+
+.ph-desk-list { z-index: 60; background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: 0 18px 50px rgba(7, 24, 48, 0.28); padding: 0.5rem; animation: ph-pop 0.18s ease both; }
+.ph-desk-title { margin: 0; padding: 0.5rem 0.7rem 0.3rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-text-muted); }
+.ph-desk-item { display: flex; align-items: center; gap: 0.8rem; min-height: 52px; padding: 0.5rem 0.7rem; border-radius: var(--radius); color: var(--color-text); text-decoration: none; transition: background var(--transition); }
+.ph-desk-item:hover { background: var(--color-hover); }
+.ph-desk-item svg { color: var(--color-accent-2); flex-shrink: 0; }
+.ph-desk-item strong, .ph-desk-item small { display: block; }
+.ph-desk-item small { color: var(--color-text-muted); font-size: 0.8rem; }
+.ph-desk--bar .ph-desk-list { position: absolute; right: 0; top: calc(100% + 10px); width: 270px; }
+.ph-sheet-back { display: none; }
+@keyframes ph-pop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Drawer (phones and tablets) ---------- */
+.ph-overlay { position: fixed; inset: 0; z-index: 70; background: rgba(7, 24, 48, 0.55); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s; }
+.ph-overlay.is-open { opacity: 1; visibility: visible; }
+.ph-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 80; width: min(86vw, 340px); display: flex; flex-direction: column; gap: 0.4rem; padding: 0.9rem 1rem 1.2rem; overflow-y: auto; background: var(--color-surface); box-shadow: -16px 0 40px rgba(7, 24, 48, 0.3); transform: translateX(100%); visibility: hidden; transition: transform 0.3s ease, visibility 0.3s; overscroll-behavior: contain; }
+.ph-drawer.is-open { transform: none; visibility: visible; }
+.ph-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; font-family: var(--font-heading); font-weight: 600; }
+.ph-drawer-nav { display: flex; flex-direction: column; }
+.ph-dlink { display: flex; align-items: center; min-height: 48px; padding: 0 0.8rem; border-left: 3px solid transparent; border-radius: 8px; color: var(--color-text); font-weight: 600; text-decoration: none; transition: background var(--transition); }
+.ph-dlink:hover { background: var(--color-hover); }
+.ph-dlink.is-active { background: var(--color-hover); border-left-color: var(--color-accent); }
+.ph-desk--drawer { margin-top: 0.8rem; }
+.ph-desk--drawer .ph-wa { width: 100%; }
+.ph-desk--drawer .ph-desk-list { position: static; margin-top: 0.5rem; box-shadow: none; border: 1px solid var(--color-border); }
+.ph-drawer-contact { display: flex; flex-direction: column; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+.ph-drawer-contact a { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; color: var(--color-text-muted); font-size: 0.88rem; text-decoration: none; overflow-wrap: anywhere; }
+.ph-drawer-contact svg { color: var(--color-accent-2); flex-shrink: 0; }
+
+/* In the bar (desktop) the green button is hidden on phones: it lives inside the drawer there */
+.ph-desk--bar { display: none; }
+.ph-brand-text strong { font-size: 0.98rem; white-space: normal; overflow: visible; text-overflow: clip; }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  .ph-wrap { padding: 0 2.5rem; }
+  .ph-strip-full { display: flex; }
+  .ph-strip-slim { display: none; }
+  .ph-main-row { display: grid; grid-template-columns: 1fr auto 1fr; min-height: 78px; }
+  .ph-nav { display: flex; }
+  .ph-actions { justify-self: end; }
+  .ph-burger, .ph-drawer, .ph-overlay { display: none; }
+  .ph-desk--bar { display: block; }
+  .ph-brand-text strong { font-size: 1.45rem; white-space: nowrap; }
+  .ph-brand-text small { font-size: 0.85rem; }
+  .ph-brand img { height: 66px; max-width: 170px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ph-nav { gap: 1.4rem; }
+  .ph-link { font-size: 0.95rem; }
+  .ph-strip-left, .ph-strip-right { gap: 1rem; }
+  .ph-strip { font-size: 0.8rem; }
+}
+
+@media (max-width: 380px) {
+  .ph-brand img { height: 50px; max-width: 120px; }
+  .ph-brand-text small { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph, .ph-link::after, .ph-drawer, .ph-overlay, .ph-desk-list, .ph-wa { transition: none !important; animation: none !important; }
+}
+
+/* India desk is marked in gold (Dubai stays teal), matching the Contact Banner buttons. The text uses a darker gold so it stays readable on white. */
+.ph-desk-item--india svg { color: var(--color-accent); }
+.ph-desk-item--india strong { color: color-mix(in srgb, var(--color-accent) 72%, #000); }

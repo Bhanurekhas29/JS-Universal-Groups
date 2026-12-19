@@ -1,0 +1,59 @@
+/* Contact page: desk cards, email card and the "Send an Inquiry" form. Colours and fonts come from styles/theme.css variables. */
+.ci { background-color: color-mix(in srgb, var(--color-primary) 14%, #fff); background-size: cover; background-position: center; scroll-margin-top: 80px; }
+.ci-wrap { width: 100%; max-width: 1480px; margin: 0 auto; padding: 2.4rem 1rem 3rem; display: grid; grid-template-columns: 1fr; gap: 1.3rem; align-items: start; }
+.ci-side { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.ci-card { padding: 1.4rem 1.4rem 1.5rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; }
+.ci-card.reveal.is-in { transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; transition-delay: 0ms !important; }
+.ci-card.reveal.is-in:hover { transform: translateY(-4px); border-color: var(--color-accent); box-shadow: 0 14px 30px rgba(7, 24, 48, 0.14); }
+.ci-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.9rem; }
+.ci-card-title { margin: 0; font-family: var(--font-main); font-size: 1.2rem; font-weight: 600; color: var(--color-text); }
+.ci-card-icon { flex: 0 0 auto; color: var(--color-accent); }
+.ci-number { margin: 0 0 0.8rem; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; color: var(--color-primary); }
+.ci-text { margin: 0 0 1rem; font-size: 0.92rem; line-height: 1.6; color: var(--color-text-muted); }
+.ci-wa { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; font-size: 0.92rem; font-weight: 600; color: #fff; background: var(--color-accent-2); border-radius: 8px; text-decoration: none; transition: filter var(--transition), transform var(--transition), box-shadow var(--transition); }
+.ci-wa:hover { filter: brightness(0.92); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(18, 140, 126, 0.35); }
+.ci-wa:focus-visible, .ci-mail:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.ci-mail-label { margin: 0 0 0.8rem; font-weight: 600; color: var(--color-text); }
+.ci-mail { display: inline-flex; align-items: center; min-height: 44px; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.92rem; color: var(--color-primary); text-decoration: none; overflow-wrap: anywhere; }
+.ci-mail:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; }
+
+.ci-form-card { padding: 1.6rem 1.2rem 1.8rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 20px; }
+.ci-title { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 5vw, 2.25rem); font-weight: 600; color: var(--color-text); text-wrap: balance; }
+.ci-sub { margin: 0 0 1.5rem; max-width: 52ch; line-height: 1.6; color: var(--color-text-muted); }
+.ci-form { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+.ci-field { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.ci-field label { font-size: 0.92rem; font-weight: 600; color: var(--color-text); }
+.ci-field input, .ci-field select, .ci-field textarea { width: 100%; font: inherit; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-text-muted); border-radius: 8px; transition: border-color var(--transition), box-shadow var(--transition); }
+.ci-field input, .ci-field select { min-height: 54px; padding: 0 1rem; }
+.ci-field textarea { padding: 0.9rem 1rem; resize: vertical; min-height: 130px; }
+.ci-field ::placeholder { color: var(--color-text-muted); opacity: 0.8; }
+.ci-field input:hover, .ci-field select:hover, .ci-field textarea:hover { border-color: var(--color-accent); }
+.ci-field input:focus-visible, .ci-field select:focus-visible, .ci-field textarea:focus-visible { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 30%, transparent); }
+.ci-field [aria-invalid='true'] { border-color: var(--color-error); }
+.ci-select { position: relative; }
+.ci-select select { appearance: none; -webkit-appearance: none; padding-right: 3rem; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23596275' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 18px 18px; }
+.ci-error { margin: 0; font-size: 0.88rem; color: var(--color-error); }
+.ci-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ci-actions { display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start; margin-top: 0.3rem; }
+.ci-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem; min-height: 56px; width: 100%; padding: 0 1.8rem; font: inherit; font-weight: 600; color: #fff; background: var(--color-primary); border: 0; border-radius: 8px; cursor: pointer; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); }
+.ci-btn:hover:not(:disabled) { background: var(--color-secondary); transform: translateY(-3px); box-shadow: 0 12px 26px rgba(7, 24, 48, 0.3); }
+.ci-btn:hover:not(:disabled) .ci-send { transform: translateX(4px); }
+.ci-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.ci-btn:disabled { opacity: 0.7; cursor: progress; }
+.ci-send { transition: transform 0.3s ease; }
+.ci-done { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.2rem; padding: 0.6rem 0; outline: none; animation: ci-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ci-done-icon { width: 200px; margin-bottom: 0.6rem; }
+.ci-done .ci-btn { margin-top: 0.4rem; }
+@keyframes ci-pop { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 640px) { .ci-wrap { padding: 3rem 1.6rem 3.4rem; } .ci-form-card { padding: 2.2rem 2rem 2.4rem; } .ci-btn { width: auto; min-width: 220px; } }
+@media (min-width: 900px) {
+  .ci-wrap { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 1.8rem; padding: 3.6rem 2.5rem 4rem; }
+  .ci-form { grid-template-columns: 1fr 1fr; gap: 1.2rem 1.4rem; }
+  .ci-field--wide, .ci-actions { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ci-done { animation: none; }
+  .ci-btn, .ci-send, .ci-wa, .ci-field input, .ci-field select, .ci-field textarea, .ci-card { transition: none !important; }
+  .ci-btn:hover:not(:disabled), .ci-btn:hover:not(:disabled) .ci-send, .ci-wa:hover { transform: none; }
+}

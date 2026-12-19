@@ -1,0 +1,42 @@
+/* Line-art illustrations. Colours come from styles/theme.css variables. */
+.ill { display: block; width: 100%; height: auto; overflow: visible; }
+.ill-thanks { max-width: 220px; }
+.ill-loading { max-width: 240px; }
+.ill-notfound { max-width: 260px; }
+.ill .ill-fill { fill: var(--color-surface); stroke: var(--color-primary); }
+.ill .ill-line { stroke: var(--color-primary); }
+.ill .ill-gold { fill: var(--color-accent); }
+.ill .ill-gold-line { stroke: var(--color-accent); fill: none; }
+.ill .ill-bg { fill: var(--color-background); stroke: var(--color-accent); }
+.ill .ill-check { stroke: #fff; }
+.ill .ill-route { stroke: var(--color-accent); }
+
+/* Thank-you: envelope rises, the gold badge pops, the check draws itself */
+.ill-thanks .ill-fill, .ill-thanks .ill-line { animation: ill-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ill-thanks .ill-badge { transform-box: fill-box; transform-origin: center; animation: ill-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both; }
+.ill-thanks .ill-check { stroke-dasharray: 40; stroke-dashoffset: 40; animation: ill-draw 0.5s ease-out 0.7s forwards; }
+.ill-spark { transform-box: fill-box; transform-origin: center; animation: ill-twinkle 2.4s ease-in-out 1s infinite; }
+.ill-dot { animation: ill-twinkle 2.8s ease-in-out 1.4s infinite; }
+
+/* Loading: plane floats along the dotted route, stars twinkle */
+.ill-plane { animation: ill-float 2.4s ease-in-out infinite; }
+.ill-route { animation: ill-dash 1.6s linear infinite; }
+.ill-star { animation: ill-twinkle 2s ease-in-out infinite; }
+.ill-star--b { animation-delay: 0.6s; }
+.ill-star--c { animation-delay: 1.1s; }
+
+/* Page not found: the magnifier looks around */
+.ill-lens { transform-box: fill-box; transform-origin: center; animation: ill-search 4s ease-in-out infinite; }
+
+@keyframes ill-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes ill-pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
+@keyframes ill-draw { to { stroke-dashoffset: 0; } }
+@keyframes ill-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes ill-float { 0%, 100% { transform: translate(176px, 40px) rotate(-35deg); } 50% { transform: translate(172px, 46px) rotate(-35deg); } }
+@keyframes ill-dash { to { stroke-dashoffset: -24; } }
+@keyframes ill-search { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-18px, 4px); } 50% { transform: translate(8px, -6px); } 75% { transform: translate(14px, 6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ill *, .ill { animation: none !important; }
+  .ill-thanks .ill-check { stroke-dashoffset: 0; }
+}
