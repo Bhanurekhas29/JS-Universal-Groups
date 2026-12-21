@@ -119,7 +119,7 @@ export default function FloatingIcons() {
               <div className="fi-menu" role="menu" aria-label={it.label}>
                 {it.options.map((o, k) => (o.copy
                   ? <button key={k} type="button" role="menuitem" className="fi-opt" onClick={() => copy(o.copy)}>{copied ? 'Copied!' : o.label}</button>
-                  : <a key={k} role="menuitem" className="fi-opt" href={o.href} target="_blank" rel="noopener noreferrer" draggable="false" onClick={() => setOpen(-1)}>{o.label}{o.detail && <small>{o.detail}</small>}</a>))}
+                  : <a key={k} role="menuitem" className="fi-opt" href={o.href} {...(o.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} draggable="false" onClick={() => setOpen(-1)}>{o.label}{o.detail && <small>{o.detail}</small>}</a>))}
               </div>
             )}
           </li>

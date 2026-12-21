@@ -69,7 +69,7 @@ export default function FloatingIcons() {
 
   return (
     <section className="ac-page">
-      <PageHeader title="Floating Icons" description="Round buttons that float at the bottom right of every website page. Phone numbers and the email come from the Header page. WhatsApp shows both numbers, and Email offers Gmail, Outlook and Copy. Untick Visible to hide an icon; tick it again to show it." />
+      <PageHeader title="Floating Icons" description="Round buttons that float at the bottom right of every website page. Phone numbers and the email come from the Header page. WhatsApp and Call show both numbers, and Email offers Gmail, Outlook and Copy. Untick Visible to hide an icon; tick it again to show it." />
       <LoadState loading={loading} error={loadError} onRetry={load}>
         {items && (
           <form onSubmit={onSubmit} noValidate>
@@ -89,13 +89,6 @@ export default function FloatingIcons() {
                         <input id={`fi-icon_${i}`} className="ac-input" aria-label="Name shown on hover" placeholder="Name shown on hover" maxLength={40} disabled={ro} value={it.label} onChange={(e) => patch(i, { label: e.target.value })} />
                         {errors[`icon_${i}`] && <p className="ac-error" role="alert">{errors[`icon_${i}`]}</p>}
                       </div>
-                      {it.type === 'call' && (
-                        <div>
-                          <select className="ac-input ac-select" aria-label="Which number" disabled={ro} value={it.desk} onChange={(e) => patch(i, { desk: e.target.value })}>
-                            {DESKS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
-                          </select>
-                        </div>
-                      )}
                       {it.type === 'whatsapp' && (
                         <div>
                           <input id={`fi-icon_${i}_message`} className="ac-input" aria-label="WhatsApp starting message" placeholder={`Starting message (empty uses: ${contacts.default_message || 'none'})`} maxLength={300} disabled={ro} value={it.message} onChange={(e) => patch(i, { message: e.target.value })} />

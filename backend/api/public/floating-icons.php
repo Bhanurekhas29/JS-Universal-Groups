@@ -1,6 +1,6 @@
 <?php
 // Public: the floating icons with ready-to-use links. Icons whose number or email is missing are left out.
-// WhatsApp lists both desks, Email offers Gmail / Outlook / Copy, Call dials the chosen desk.
+// WhatsApp lists both desks, Email offers Gmail / Outlook / Copy, Call lists both numbers too.
 require_once __DIR__ . '/../../includes/bootstrap.php';
 require_once __DIR__ . '/../../includes/floating_icons.php';
 
@@ -25,11 +25,17 @@ foreach (load_floating_icons() as $ic) {
         }
         $item['options'] = $opts;
     } elseif ($ic['type'] === 'call') {
-        $digits = phone_digits($h[$ic['desk'] . '_number']);
-        if ($digits === '') {
+        $opts = [];
+        foreach (['dubai', 'india'] as $d) {
+            $digits = phone_digits($h[$d . '_number']);
+            if ($digits !== '') {
+                $opts[] = ['label' => $h[$d . '_label'] ?: ucfirst($d), 'detail' => $h[$d . '_number'], 'href' => 'tel:+' . $digits];
+            }
+        }
+        if (!$opts) {
             continue;
         }
-        $item['href'] = 'tel:+' . $digits;
+        $item['options'] = $opts;
     } else {
         $mail = $h['strip_email'];
         if ($mail === '') {
