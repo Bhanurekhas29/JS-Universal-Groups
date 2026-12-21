@@ -15,6 +15,7 @@ export default function ContactInquiry() {
   const data = useContactInquiryData();
   const [params] = useSearchParams();
   const job = params.get('job');
+  const wantDivision = params.get('division');
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
@@ -26,6 +27,13 @@ export default function ContactInquiry() {
   useEffect(() => {
     if (job) setValues((v) => (v.message ? v : { ...v, message: `I am interested in: ${job.slice(0, 100)}` }));
   }, [job]);
+
+  // Opened with ?division=Name (for example from a Charitable Trust button): preselect that enquiry type if it exists and nothing is chosen yet.
+  useEffect(() => {
+    if (!wantDivision || !data?.divisions) return;
+    const match = data.divisions.find((d) => d.toLowerCase() === wantDivision.toLowerCase());
+    if (match) setValues((v) => (v.division ? v : { ...v, division: match }));
+  }, [wantDivision, data]);
 
   if (!data || !data.form) return null;
   const f = data.form;

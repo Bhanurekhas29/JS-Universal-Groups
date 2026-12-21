@@ -67,8 +67,12 @@ switch ($key) {
         if (!isset(site_pages()[$page])) {
             $errors['btn_page'] = 'Choose a page.';
         }
+        $url = trim((string)($in['btn_url'] ?? ''));
+        if ($url !== '' && (strlen($url) > 200 || !preg_match('#^(/[^\s]*|https?://[^\s]+)$#i', $url))) {
+            $errors['btn_url'] = 'Enter a link that starts with / or https://.';
+        }
         $d = ['visible' => $bool('visible'), 'heading' => $text($in, 'heading', 200, true), 'paragraph' => $text($in, 'paragraph', 1000), 'activities_heading' => $text($in, 'activities_heading', 100),
-            'activities' => [], 'btn_label' => $text($in, 'btn_label', 60), 'btn_page' => $page, 'image' => (string)$cur['image'], 'image_alt' => $text($in, 'image_alt', 150)];
+            'activities' => [], 'btn_label' => $text($in, 'btn_label', 60), 'btn_page' => $page, 'btn_url' => $url, 'image' => (string)$cur['image'], 'image_alt' => $text($in, 'image_alt', 150)];
         foreach ($list('activities', 12) as $i => $a) {
             $d['activities'][] = ['title' => $text($a, 'title', 150, true, "act_{$i}_title"), 'place' => $text($a, 'place', 100, false, "act_{$i}_place"), 'date' => $text($a, 'date', 60, false, "act_{$i}_date"),
                 'description' => $text($a, 'description', 300, false, "act_{$i}_description"), 'visible' => !empty($a['visible'])];

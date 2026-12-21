@@ -18,10 +18,10 @@ $stand = ($st['visible'] && $st['heading'] !== '' && $tiles) ? ['heading' => $st
 $t = $s['trust'];
 $trust = null;
 if ($t['visible'] && $t['heading'] !== '') {
-    $href = site_pages()[$t['btn_page']]['route'] ?? null;
+    $href = (($t['btn_url'] ?? '') !== '') ? $t['btn_url'] : (site_pages()[$t['btn_page']]['route'] ?? null);
     $trust = ['heading' => $t['heading'], 'paragraph' => $t['paragraph'], 'image' => $t['image'] ?: null, 'image_alt' => $t['image_alt'],
         'activities_heading' => $t['activities_heading'], 'activities' => $strip($vis($t['activities']), ['title', 'place', 'date', 'description']),
-        'button' => ($t['btn_label'] !== '' && $href) ? ['label' => $t['btn_label'], 'href' => $href] : null];
+        'button' => ($t['btn_label'] !== '' && $href) ? ['label' => $t['btn_label'], 'href' => $href, 'external' => preg_match('#^https?://#i', $href) === 1] : null];
 }
 
 $c = $s['connect'];

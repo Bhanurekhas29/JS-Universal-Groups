@@ -261,6 +261,9 @@ export function TrustTab() {
                   {extra.pages.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
                 </select>
               </Field>
+              <Field id="as-trust-btn_url" label="Custom link" optional error={errors.btn_url} hint="Optional. Overrides the page above. Example: /contact?division=Charitable Trust Enquiry">
+                <input id="as-trust-btn_url" className="ac-input" maxLength={200} disabled={ro} value={data.btn_url || ''} onChange={(e) => s.set('btn_url', e.target.value)} />
+              </Field>
             </div>
           </div>
           {ro ? <p className="ac-hint">You have view-only access to this page.</p> : <div className="ac-savebar"><button type="submit" className="tb-btn ac-btn-auto" disabled={s.saving || !dirty}>{s.saving ? 'Saving…' : 'Save changes'}</button></div>}

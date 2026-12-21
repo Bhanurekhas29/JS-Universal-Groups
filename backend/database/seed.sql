@@ -572,7 +572,7 @@ INSERT INTO about_sections (section_key, data) VALUES ('desks', '{"heading": "Co
 UPDATE about_eco_cards SET btn_label = 'Explore Overseas Jobs', btn_page_key = 'overseas_jobs' WHERE title = 'Overseas Career Support';
 UPDATE about_eco_cards SET btn_label = 'Explore Real Estate', btn_page_key = 'real_estate' WHERE title = 'Renita Realtors';
 
--- Hide the Charitable Trust buttons until the Charitable Trust page is built.
--- To show them again, type the button text back in Admin > Pages > Home > Divisions and Admin > Pages > About > Charitable Trust.
-UPDATE division_cards SET btn_label = '' WHERE btn_page_key = 'charitable_trust';
-UPDATE about_sections SET data = JSON_SET(data, '$.btn_label', '') WHERE section_key = 'trust';
+-- Charitable Trust buttons now open the contact form with "Charitable Trust Enquiry" preselected,
+-- until the Charitable Trust page is built. (Replaces the earlier hide-charitable-trust-buttons.sql.)
+UPDATE division_cards SET btn_label = 'Enquire About Charitable Trust', btn_type = 'custom', btn_url = '/contact?division=Charitable%20Trust%20Enquiry' WHERE btn_page_key = 'charitable_trust';
+UPDATE about_sections SET data = JSON_SET(data, '$.btn_label', 'Enquire About Charitable Trust', '$.btn_url', '/contact?division=Charitable%20Trust%20Enquiry') WHERE section_key = 'trust';

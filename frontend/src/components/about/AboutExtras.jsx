@@ -88,7 +88,9 @@ export function AboutTrust() {
           )}
           {d.button && (
             <Reveal delay={120}>
-              <Link className="ax-trust-btn" to={d.button.href}><span>{d.button.label}</span><ArrowRight size={18} aria-hidden="true" /></Link>
+              {d.button.external
+                ? <a className="ax-trust-btn" href={d.button.href} target="_blank" rel="noopener noreferrer"><span>{d.button.label}</span><ArrowRight size={18} aria-hidden="true" /></a>
+                : <Link className="ax-trust-btn" to={d.button.href}><span>{d.button.label}</span><ArrowRight size={18} aria-hidden="true" /></Link>}
             </Reveal>
           )}
         </div>

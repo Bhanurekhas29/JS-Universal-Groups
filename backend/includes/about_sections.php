@@ -12,7 +12,7 @@ function about_section_defaults(): array
     return [
         'overview' => ['visible' => true, 'heading' => '', 'paragraphs' => [], 'profile_title' => '', 'rows' => []],
         'stand'    => ['visible' => true, 'heading' => '', 'tiles' => []],
-        'trust'    => ['visible' => true, 'heading' => '', 'paragraph' => '', 'activities_heading' => '', 'activities' => [], 'btn_label' => '', 'btn_page' => 'charitable_trust', 'image' => '', 'image_alt' => ''],
+        'trust'    => ['visible' => true, 'heading' => '', 'paragraph' => '', 'activities_heading' => '', 'activities' => [], 'btn_label' => '', 'btn_page' => 'charitable_trust', 'btn_url' => '', 'image' => '', 'image_alt' => ''],
         'connect'  => ['visible' => true, 'heading' => '', 'paragraph' => '', 'dubai_enabled' => true, 'dubai_label' => '', 'india_enabled' => true, 'india_label' => '', 'contact_enabled' => true, 'contact_label' => ''],
         'desks'    => ['heading' => ''],
     ];
