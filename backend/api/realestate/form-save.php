@@ -38,6 +38,23 @@ foreach ($posted as $i => $p) {
     }
     $types[] = ['label' => $label, 'visible' => !empty($p['visible']) ? 1 : 0];
 }
+$opts = [];
+foreach (['locality' => 'localities', 'budget' => 'budgets'] as $kind => $key) {
+    $posted = is_array($in[$key] ?? null) ? array_values($in[$key]) : [];
+    if (count($posted) > RE_FORM_MAX_OPTIONS) {
+        json_error('Too many choices.', 422);
+    }
+    foreach ($posted as $i => $p) {
+        $p = is_array($p) ? $p : [];
+        $label = $clean($p['label'] ?? '');
+        if ($label === '') {
+            $errors["{$kind}_{$i}_label"] = 'Choice text is required.';
+        } elseif (mb_strlen($label) > 150) {
+            $errors["{$kind}_{$i}_label"] = 'Must be 150 characters or fewer.';
+        }
+        $opts[] = [$kind, $label, !empty($p['visible']) ? 1 : 0, $i + 1];
+    }
+}
 if ($errors) {
     json_error('Please fix the highlighted fields.', 422, ['errors' => $errors]);
 }
@@ -48,6 +65,12 @@ $pdo->beginTransaction();
 try {
     $set = implode(', ', array_map(fn($k) => "$k=?", array_keys(RE_FORM_TEXTS)));
     $pdo->prepare("UPDATE realestate_form_settings SET $set WHERE id = 1")->execute(array_map($n, array_values($t)));
+    $pdo->prepare('UPDATE realestate_form_settings SET consent_enabled = ? WHERE id = 1')->execute([!empty($in['consent_enabled']) ? 1 : 0]);
+    $pdo->exec('DELETE FROM realestate_form_options');
+    $insO = $pdo->prepare('INSERT INTO realestate_form_options (kind, label, visible, sort_order) VALUES (?,?,?,?)');
+    foreach ($opts as $o) {
+        $insO->execute($o);
+    }
     $pdo->exec('DELETE FROM realestate_form_types');
     $ins = $pdo->prepare('INSERT INTO realestate_form_types (label, visible, sort_order) VALUES (?,?,?)');
     foreach ($types as $i => $c) {
@@ -58,4 +81,4 @@ try {
     $pdo->rollBack();
     throw $e;
 }
-json_response(['success' => true, 'message' => 'Consultation form saved', 'section' => load_re_form_settings(), 'types' => load_re_form_types()]);
+json_response(['success' => true, 'message' => 'Consultation form saved', 'section' => load_re_form_settings(), 'types' => load_re_form_types(), 'localities' => load_re_form_options('locality'), 'budgets' => load_re_form_options('budget')]);

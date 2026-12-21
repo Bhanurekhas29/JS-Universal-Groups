@@ -26,11 +26,32 @@ $visible = array_map(fn($t) => $t['label'], array_filter(load_re_form_types(), f
 $type = clean_text((string)($in['property_type'] ?? ''));
 $typeError = $type === '' ? 'Please choose a property type.' : (!in_array($type, $visible, true) ? 'Please choose a valid property type.' : '');
 
+$settings = load_re_form_settings();
+$pick = function (string $kind, string $field) use ($in, &$errors) {
+    $labels = array_map(fn($o) => $o['label'], array_filter(load_re_form_options($kind), fn($o) => $o['visible']));
+    $val = clean_text((string)($in[$field] ?? ''));
+    if ($val !== '' && !in_array($val, $labels, true)) {
+        $errors[$field] = 'Please choose a valid option.';
+        return '';
+    }
+    return $val;
+};
+$errors = [];
+$locality = $pick('locality', 'locality');
+$budget = $pick('budget', 'budget');
+$consentError = ($settings['consent_enabled'] && empty($in['consent'])) ? 'Please tick the box to continue.' : '';
+$extra = $errors;
+
 [$v, $errors] = validate_enquiry([
     'name' => $in['name'] ?? '', 'phone' => $in['phone'] ?? '', 'email' => $in['email'] ?? '',
-    'division' => RE_FORM_DIVISION, 'message' => 'Preferred Coimbatore property type: ' . $type,
+    'division' => RE_FORM_DIVISION,
+    'message' => 'Preferred Coimbatore property type: ' . $type . ($locality !== '' ? "\nPreferred locality: " . $locality : '') . ($budget !== '' ? "\nBudget range: " . $budget : '') . ($settings['consent_enabled'] ? "\nAgreed to be contacted on WhatsApp, phone or email: yes" : ''),
 ]);
 unset($errors['division'], $errors['message']);
+$errors += $extra;
+if ($consentError) {
+    $errors['consent'] = $consentError;
+}
 if ($typeError) {
     $errors['property_type'] = $typeError;
 }

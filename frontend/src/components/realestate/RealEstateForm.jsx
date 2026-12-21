@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react';
 import { Send } from 'lucide-react';
+import { useLegal } from '../../context/LegalContext.jsx';
 import { useRealEstateFormData } from '../../context/useRealEstateFormData.js';
 import { api } from '../../services/api.js';
 import Reveal from '../ui/Reveal.jsx';
 import { ThankYouArt } from '../ui/Illustrations.jsx';
 import './realestate-form.css';
 
-const EMPTY = { name: '', phone: '', property_type: '', email: '', website: '' };
+const EMPTY = { name: '', phone: '', property_type: '', locality: '', budget: '', email: '', consent: false, website: '' };
 
 export default function RealEstateForm() {
   const data = useRealEstateFormData();
@@ -16,6 +17,7 @@ export default function RealEstateForm() {
   const [sent, setSent] = useState(false);
   const [formError, setFormError] = useState('');
   const doneRef = useRef(null);
+  const legal = useLegal();
   if (!data || !data.heading) return null;
 
   const set = (k) => (e) => { setValues((v) => ({ ...v, [k]: e.target.value })); setErrors((er) => ({ ...er, [k]: undefined })); };
@@ -26,6 +28,7 @@ export default function RealEstateForm() {
     if (!values.phone.trim()) e.phone = 'Please enter your phone or WhatsApp number.';
     else if (!/^\+?\d{10,15}$/.test(values.phone.replace(/[\s().-]/g, ''))) e.phone = 'Enter a valid number with 10 to 15 digits, for example +91 98765 43210.';
     if (!values.property_type) e.property_type = 'Please choose a property type.';
+    if (data.consent_enabled && !values.consent) e.consent = 'Please tick the box to continue.';
     if (!values.email.trim()) e.email = 'Please enter your email address.';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) e.email = 'Enter a valid email address.';
     return e;
@@ -91,11 +94,47 @@ export default function RealEstateForm() {
                 </div>
                 {err('property_type')}
               </div>
+              {data.localities?.length > 0 && (
+                <div className="ref-field">
+                  <label htmlFor="ref-locality">{data.locality_label || 'Preferred Locality'}</label>
+                  <div className="ref-select">
+                    <select id="ref-locality" value={values.locality} onChange={set('locality')} {...aria('locality')}>
+                      <option value="">{data.locality_hint || 'Select…'}</option>
+                      {data.localities.map((t) => <option key={t} value={t}>{t}</option>)}
+                    </select>
+                  </div>
+                  {err('locality')}
+                </div>
+              )}
+              {data.budgets?.length > 0 && (
+                <div className="ref-field">
+                  <label htmlFor="ref-budget">{data.budget_label || 'Budget Range'}</label>
+                  <div className="ref-select">
+                    <select id="ref-budget" value={values.budget} onChange={set('budget')} {...aria('budget')}>
+                      <option value="">{data.budget_hint || 'Select…'}</option>
+                      {data.budgets.map((t) => <option key={t} value={t}>{t}</option>)}
+                    </select>
+                  </div>
+                  {err('budget')}
+                </div>
+              )}
               <div className="ref-field">
                 <label htmlFor="ref-email">{data.email_label}</label>
                 <input id="ref-email" type="email" autoComplete="email" maxLength={150} placeholder={data.email_hint} value={values.email} onChange={set('email')} {...aria('email')} />
                 {err('email')}
               </div>
+              {data.consent_enabled && data.consent_text && (
+                <div className="ref-field ref-consent">
+                  <label className="ref-check" htmlFor="ref-consent">
+                    <input id="ref-consent" type="checkbox" checked={values.consent} onChange={(e) => { setValues((v) => ({ ...v, consent: e.target.checked })); setErrors((er) => ({ ...er, consent: undefined })); }} {...aria('consent')} />
+                    <span>
+                      {data.consent_text}{' '}
+                      {data.consent_link_label && <button type="button" className="ref-link" onClick={() => legal.open('privacy-policy')}>{data.consent_link_label}</button>}
+                    </span>
+                  </label>
+                  {err('consent')}
+                </div>
+              )}
               <div className="ref-trap" aria-hidden="true"><label>Website<input type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} /></label></div>
               <div className="ref-actions">
                 <button type="submit" className="ref-btn" disabled={sending}>

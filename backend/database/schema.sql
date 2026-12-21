@@ -440,8 +440,15 @@ CREATE TABLE IF NOT EXISTS realestate_form_settings (
     phone_label   VARCHAR(60)  NULL,
     phone_hint    VARCHAR(80)  NULL,
     type_label    VARCHAR(80)  NULL,
+    locality_label VARCHAR(80) NULL,
+    locality_hint VARCHAR(80)  NULL,
+    budget_label  VARCHAR(80)  NULL,
+    budget_hint   VARCHAR(80)  NULL,
     email_label   VARCHAR(60)  NULL,
     email_hint    VARCHAR(80)  NULL,
+    consent_enabled TINYINT(1) NOT NULL DEFAULT 1,
+    consent_text  VARCHAR(300) NULL,
+    consent_link_label VARCHAR(60) NULL,
     btn_label     VARCHAR(60)  NULL,
     success_title VARCHAR(100) NULL,
     success_text  VARCHAR(300) NULL,
@@ -682,3 +689,13 @@ CREATE TABLE IF NOT EXISTS permit_points (
     KEY idx_permit_side (side, sort_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+
+CREATE TABLE IF NOT EXISTS realestate_form_options (
+    id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    kind       ENUM('locality','budget') NOT NULL,
+    label      VARCHAR(150) NOT NULL,
+    visible    TINYINT(1)   NOT NULL DEFAULT 1,
+    sort_order SMALLINT     NOT NULL DEFAULT 0,
+    PRIMARY KEY (id),
+    KEY idx_re_opt_kind (kind, sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
