@@ -75,7 +75,7 @@ export default function FloatingIcons() {
           <form onSubmit={onSubmit} noValidate>
             <div className="ac-card ac-stack">
               <h3 className="ac-card-title">Icons</h3>
-              <p className="ac-hint">Dubai: {contacts.dubai || 'not set'} · India: {contacts.india || 'not set'} · Email: {contacts.email || 'not set'}. An icon whose number or email is empty is hidden on the website.</p>
+              <p className="ac-hint">From the Header page: {contacts.dubai || 'Dubai number not set'} · {contacts.india || 'India number not set'} · {contacts.email || 'Email not set'}. An icon whose number or email is empty is hidden on the website.</p>
               <ul className="hd-links">
                 {items.map((it, i) => (
                   <li key={i} className={errors[`icon_${i}`] || errors[`icon_${i}_message`] ? 'has-error' : ''}>
@@ -91,7 +91,7 @@ export default function FloatingIcons() {
                       </div>
                       {it.type === 'whatsapp' && (
                         <div>
-                          <input id={`fi-icon_${i}_message`} className="ac-input" aria-label="WhatsApp starting message" placeholder={`Starting message (empty uses: ${contacts.default_message || 'none'})`} maxLength={300} disabled={ro} value={it.message} onChange={(e) => patch(i, { message: e.target.value })} />
+                          <input id={`fi-icon_${i}_message`} className="ac-input" aria-label="WhatsApp starting message" placeholder="Starting message (optional)" maxLength={300} disabled={ro} value={it.message} onChange={(e) => patch(i, { message: e.target.value })} />
                           {errors[`icon_${i}_message`] && <p className="ac-error" role="alert">{errors[`icon_${i}_message`]}</p>}
                         </div>
                       )}
