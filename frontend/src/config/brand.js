@@ -30,7 +30,7 @@ export const brand = {
 
   // Admin login page text (placeholder, edit freely)
   adminLogin: {
-    background: '/images/login-bg.png',
+    background: '/images/login-bg.webp',
     badge: 'ADMIN PANEL',
     forgotTitle: 'Forgot password?',
     forgotSubtitle: 'Enter your email and we will send reset instructions.',
