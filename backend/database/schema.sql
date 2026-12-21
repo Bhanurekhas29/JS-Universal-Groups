@@ -514,6 +514,8 @@ CREATE TABLE IF NOT EXISTS about_eco_cards (
     icon        VARCHAR(30)  NOT NULL DEFAULT 'briefcase',
     title       VARCHAR(100) NOT NULL,
     description VARCHAR(400) NULL,
+    btn_label   VARCHAR(60)  NULL,
+    btn_page_key VARCHAR(40) NULL,
     visible     TINYINT(1)   NOT NULL DEFAULT 1,
     sort_order  SMALLINT     NOT NULL DEFAULT 0,
     PRIMARY KEY (id)
@@ -698,4 +700,12 @@ CREATE TABLE IF NOT EXISTS realestate_form_options (
     sort_order SMALLINT     NOT NULL DEFAULT 0,
     PRIMARY KEY (id),
     KEY idx_re_opt_kind (kind, sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- About page extra sections: one JSON row per section (overview, stand, trust, connect, desks). Edited in Admin > Pages > About.
+CREATE TABLE IF NOT EXISTS about_sections (
+    section_key VARCHAR(30) NOT NULL,
+    data        MEDIUMTEXT  NOT NULL,
+    updated_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (section_key)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

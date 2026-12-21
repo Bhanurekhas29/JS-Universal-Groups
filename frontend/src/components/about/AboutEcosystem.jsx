@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import { useAboutEcoData } from '../../context/useAboutEcoData.js';
 import { JobIcon } from '../../config/jobIcons.jsx';
 import Reveal from '../ui/Reveal.jsx';
@@ -34,6 +35,7 @@ export default function AboutEcosystem() {
                 <span className="ae-icon"><JobIcon name={c.icon} size={36} strokeWidth={2} /></span>
                 <h3 className="ae-name">{c.title}</h3>
                 {c.description && <p className="ae-desc">{c.description}</p>}
+                {c.button && <Link className="ae-btn" to={c.button.href}><span>{c.button.label}</span><ArrowRight size={18} aria-hidden="true" /></Link>}
               </Reveal>
             ))}
           </ul>

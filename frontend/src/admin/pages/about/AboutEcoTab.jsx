@@ -16,6 +16,7 @@ export default function AboutEcoTab() {
   const [form, setForm] = useState(null);
   const [cards, setCards] = useState([]);
   const [maxCards, setMaxCards] = useState(40);
+  const [pages, setPages] = useState([]);
   const [snapshot, setSnapshot] = useState('');
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(true);
@@ -31,7 +32,7 @@ export default function AboutEcoTab() {
   const load = useCallback(() => {
     setLoading(true);
     setLoadError('');
-    api.aboutEco().then((d) => { apply(d); setMaxCards(d.max_cards); }).catch((e) => setLoadError(e.message)).finally(() => setLoading(false));
+    api.aboutEco().then((d) => { apply(d); setMaxCards(d.max_cards); setPages(d.pages); }).catch((e) => setLoadError(e.message)).finally(() => setLoading(false));
   }, []);
   useEffect(load, [load]);
 
@@ -43,7 +44,7 @@ export default function AboutEcoTab() {
   const patch = (i, p) => { setCards((l) => l.map((c, n) => (n === i ? { ...c, ...p } : c))); clearErr(`card_${i}_title`, `card_${i}_icon`); };
   const move = (i, d) => { setCards((l) => { const n = [...l]; const j = i + d; if (j < 0 || j >= n.length) return l; [n[i], n[j]] = [n[j], n[i]]; return n; }); resetCardErrors(); };
   const remove = (i) => { setCards((l) => l.filter((_, n) => n !== i)); resetCardErrors(); };
-  const add = () => { paging.gotoLast('cards', cards.length + 1); setCards((l) => [...l, { icon: 'briefcase', title: '', description: '', visible: true }]); resetCardErrors(); setTimeout(() => document.getElementById(`ae-card_${cards.length}_title`)?.focus(), 0); };
+  const add = () => { paging.gotoLast('cards', cards.length + 1); setCards((l) => [...l, { icon: 'briefcase', title: '', description: '', btn_label: '', btn_page_key: 'overseas_jobs', visible: true }]); resetCardErrors(); setTimeout(() => document.getElementById(`ae-card_${cards.length}_title`)?.focus(), 0); };
 
   function validate() {
     const e = {};
@@ -112,6 +113,12 @@ export default function AboutEcoTab() {
                       </div>
                     </div>
                     <textarea className="ac-input ac-textarea" rows={4} aria-label="Description" placeholder="Short description" maxLength={400} disabled={ro} value={c.description} onChange={(e) => patch(i, { description: e.target.value })} />
+                    <div className="ft-fields">
+                      <input className="ac-input" aria-label="Button text" placeholder="Button text (empty = no button)" maxLength={60} disabled={ro} value={c.btn_label} onChange={(e) => patch(i, { btn_label: e.target.value })} />
+                      <select className="ac-input ac-select" aria-label="Button opens page" disabled={ro} value={c.btn_page_key} onChange={(e) => patch(i, { btn_page_key: e.target.value })}>
+                        {pages.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
+                      </select>
+                    </div>
                     <label className="ac-switch hd-vis"><input type="checkbox" checked={c.visible} disabled={ro} onChange={(e) => patch(i, { visible: e.target.checked })} /><span>Visible</span></label>
                     <div className="hd-move">
                       <button type="button" className="ac-iconbtn" aria-label="Move up" disabled={ro || i === 0} onClick={() => move(i, -1)}><ArrowUp size={18} /></button>

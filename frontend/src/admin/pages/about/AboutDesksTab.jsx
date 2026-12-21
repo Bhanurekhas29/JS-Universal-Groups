@@ -5,6 +5,7 @@ import { LoadState, Field } from '../../components/ui/Field.jsx';
 import { useAuth } from '../../AuthContext.jsx';
 import { canDo } from '../../permissions.js';
 import { useToast } from '../../ToastContext.jsx';
+import { DesksHeadingCard } from './AboutSectionTabs.jsx';
 import { usePaging } from '../../components/ui/Pagination.jsx';
 
 // Admin > Pages > About > Desks: the desk cards. Each card shows the number of its Header desk.
@@ -87,6 +88,8 @@ export default function AboutDesksTab() {
   return (
     <LoadState loading={loading} error={loadError} onRetry={load}>
       {form && (
+        <>
+        <DesksHeadingCard />
         <form onSubmit={onSubmit} noValidate>
           <div className="ac-card ac-stack">
             <h3 className="ac-card-title">Desk cards</h3>
@@ -146,6 +149,7 @@ export default function AboutDesksTab() {
             </div>
           ) : <p className="ac-hint">You have view-only access to this page.</p>}
         </form>
+        </>
       )}
     </LoadState>
   );

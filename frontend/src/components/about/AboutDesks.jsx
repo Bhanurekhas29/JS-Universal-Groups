@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useAboutDesksData } from '../../context/useAboutDesksData.js';
+import { useDesksHeading } from './AboutExtras.jsx';
 import Reveal from '../ui/Reveal.jsx';
 import './about-desks.css';
 
 export default function AboutDesks() {
   const data = useAboutDesksData();
+  const heading = useDesksHeading();
   const [shown, setShown] = useState(0);
   const ref = useRef(null);
   if (!data || data.cards.length === 0) return null;
@@ -25,11 +27,12 @@ export default function AboutDesks() {
   return (
     <section className="ad" ref={ref} aria-label="Our desks">
       <div className="ad-wrap">
+        {heading && <Reveal variant="zoom" className="ax-center"><h2 className="ax-ribbon">{heading}</h2></Reveal>}
         <ul className="ad-grid">
           {data.cards.slice(0, visibleCount).map((c, i) => (
             <Reveal as="li" key={`${i}-${c.title}`} delay={(i % 2) * 100} className="ad-card">
               {c.label && <p className="ad-label">{c.label}</p>}
-              <h2 className="ad-title">{c.title}</h2>
+              <h3 className="ad-title">{c.title}</h3>
               {c.description && <p className="ad-desc">{c.description}</p>}
               {c.number && (c.href
                 ? <a className="ad-wa" href={c.href} target="_blank" rel="noopener noreferrer">WhatsApp: {c.number}</a>

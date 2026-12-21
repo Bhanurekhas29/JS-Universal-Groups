@@ -122,6 +122,9 @@ export const api = {
   savePermit: (payload) => post('/overseas/permit-save.php', payload),
   publicEligibility: () => request('/public/eligibility.php'),
   publicPermit: () => request('/public/permit.php'),
+  aboutSections: () => request('/about/sections-get.php'),
+  saveAboutSection: (formData) => request('/about/sections-save.php', { method: 'POST', body: formData }),
+  publicAboutSections: () => request('/public/about-sections.php'),
   publicSupportSteps: () => request('/public/support-steps.php'),
   publicTargetDestinations: () => request('/public/target-destinations.php'),
 
