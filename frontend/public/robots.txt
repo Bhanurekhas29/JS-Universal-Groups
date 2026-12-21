@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+
+Sitemap: https://jsuniversalgroups.org/sitemap.xml
+
+
+
