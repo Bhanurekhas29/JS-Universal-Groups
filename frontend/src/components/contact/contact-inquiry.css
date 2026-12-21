@@ -57,3 +57,6 @@
   .ci-btn, .ci-send, .ci-wa, .ci-field input, .ci-field select, .ci-field textarea, .ci-card { transition: none !important; }
   .ci-btn:hover:not(:disabled), .ci-btn:hover:not(:disabled) .ci-send, .ci-wa:hover { transform: none; }
 }
+
+/* Leave room for the sticky header when a button scrolls to the form */
+.ci-form-card { scroll-margin-top: 110px; }
