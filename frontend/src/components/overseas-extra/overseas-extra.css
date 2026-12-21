@@ -32,7 +32,20 @@
 @media (min-width: 640px) { .oe-wrap { padding: 3.6rem 1.6rem 3.8rem; } .oe-grid { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; } }
 @media (min-width: 900px) { .oe-lists { grid-template-columns: repeat(2, 1fr); gap: 1.4rem; } }
 @media (min-width: 1024px) { .oe-wrap { padding: 4.2rem 2.5rem 4.4rem; } .oe-grid { grid-template-columns: repeat(4, 1fr); gap: 1.4rem; } }
+/* Work Permit Support: navy cards with white text and bullets that appear one after another */
+.oe-list--navy { background: var(--color-primary); border: 0; border-bottom: 4px solid var(--color-accent-2); }
+.oe-list--navy.oe-list--decide { border-bottom-color: var(--color-accent); }
+.oe-list--navy .oe-list-title { color: var(--color-accent); }
+.oe-list--navy li { color: #fff; opacity: 0; transform: translateX(-16px); }
+.oe-list--navy .oe-tick { background: var(--color-accent); color: var(--color-primary); transform: scale(0); }
+.oe-list--navy.is-in li { animation: oe-slide 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: calc(var(--i) * 0.2s + 0.25s); }
+.oe-list--navy.is-in .oe-tick { animation: oe-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; animation-delay: calc(var(--i) * 0.2s + 0.45s); }
+@keyframes oe-slide { to { opacity: 1; transform: none; } }
+@keyframes oe-pop { to { transform: scale(1); } }
+.oe-list--navy li:hover .oe-tick { transform: scale(1.18); }
+
 @media (prefers-reduced-motion: reduce) {
+  .oe-list--navy li, .oe-list--navy .oe-tick { opacity: 1; transform: none; animation: none !important; }
   .oe-card, .oe-icon, .oe-list, .oe-tick { transition: none !important; }
   .oe-card:hover .oe-icon, .oe-list li:hover .oe-tick { transform: none; }
 }
