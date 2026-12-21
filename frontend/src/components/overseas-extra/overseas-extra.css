@@ -44,6 +44,14 @@
 @keyframes oe-pop { to { transform: scale(1); } }
 .oe-list--navy li:hover .oe-tick { transform: scale(1.18); }
 
+/* Who Can Apply: navy cards on a white section */
+.oe-card--navy { background: var(--color-primary); border: 0; border-bottom: 4px solid var(--color-accent-2); }
+.oe-card--navy:nth-child(even) { border-bottom-color: var(--color-accent); }
+.oe-card--navy .oe-icon { color: var(--color-primary); background: var(--color-accent); }
+.oe-card--navy .oe-name { color: #fff; }
+.oe-card--navy .oe-desc { color: rgba(255, 255, 255, 0.82); }
+.oe-card--navy.reveal.is-in:hover { border-bottom-color: var(--color-accent); }
+
 @media (prefers-reduced-motion: reduce) {
   .oe-list--navy li, .oe-list--navy .oe-tick { opacity: 1; transform: none; animation: none !important; }
   .oe-card, .oe-icon, .oe-list, .oe-tick { transition: none !important; }

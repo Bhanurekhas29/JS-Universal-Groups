@@ -8,7 +8,7 @@ export default function WhoCanApply() {
   const data = useEligibilityData();
   if (!data || !data.heading || data.cards.length === 0) return null;
   return (
-    <section className="oe oe--light" aria-labelledby="wca-title">
+    <section className="oe oe--white" aria-labelledby="wca-title">
       <div className="oe-wrap">
         <Reveal variant="zoom" className="oe-head">
           <h2 id="wca-title" className="oe-ribbon">{data.heading}</h2>
@@ -16,7 +16,7 @@ export default function WhoCanApply() {
         </Reveal>
         <ul className="oe-grid">
           {data.cards.map((c, i) => (
-            <Reveal as="li" key={`${i}-${c.title}`} delay={(i % 4) * 90} variant="flip" className="oe-card">
+            <Reveal as="li" key={`${i}-${c.title}`} delay={i * 130} variant="flip" className="oe-card oe-card--navy">
               <span className="oe-icon"><JobIcon name={c.icon} size={26} /></span>
               <h3 className="oe-name">{c.title}</h3>
               {c.description && <p className="oe-desc">{c.description}</p>}
