@@ -13,7 +13,7 @@ export default function PublicPlaceholder() {
   const label = fromHeader?.label || all.find((l) => l.href === pathname)?.label;
   return (
     <main style={{ padding: '3rem 1rem', textAlign: 'center' }}>
-      <h1>{label || 'Page'}</h1>
+      <h1>{label || pathname.replace(/^\//, '').split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || 'Page'}</h1>
       <p>This page is coming soon.</p>
     </main>
   );

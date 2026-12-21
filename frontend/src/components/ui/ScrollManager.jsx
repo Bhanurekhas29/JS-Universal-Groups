@@ -2,13 +2,13 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 // After every page change: open the new page at the top, except when a button sent the visitor
-// to the Contact form (/contact?job=...). Then scroll to the form once it has loaded.
+// to the Contact form (/contact?job=... or a button that says it opens the form). Then scroll to the form once it has loaded.
 export default function ScrollManager() {
-  const { pathname, search, hash } = useLocation();
+  const { pathname, search, hash, state } = useLocation();
 
   useEffect(() => {
     if (hash) return undefined; // anchors handle themselves
-    const wantsForm = pathname === '/contact' && new URLSearchParams(search).has('job');
+    const wantsForm = pathname === '/contact' && (new URLSearchParams(search).has('job') || !!state?.toForm);
     if (!wantsForm) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return undefined;
@@ -27,7 +27,7 @@ export default function ScrollManager() {
     };
     timer = setTimeout(find, 100);
     return () => clearTimeout(timer);
-  }, [pathname, search, hash]);
+  }, [pathname, search, hash, state]);
 
   return null;
 }

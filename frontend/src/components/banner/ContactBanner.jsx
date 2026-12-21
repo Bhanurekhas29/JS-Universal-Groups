@@ -29,7 +29,7 @@ export default function ContactBanner() {
               const cls = `cb-btn cb-btn--${b.tone}`;
               return b.external
                 ? <a key={i} className={cls} href={b.href} target="_blank" rel="noopener noreferrer">{inner}</a>
-                : <Link key={i} className={cls} to={b.href}>{inner}</Link>;
+                : <Link key={i} className={cls} to={b.href} state={b.href === '/contact' ? { toForm: true } : undefined}>{inner}</Link>;
             })}
           </div>
         )}
