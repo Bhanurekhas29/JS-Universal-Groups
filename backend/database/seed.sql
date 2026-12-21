@@ -261,3 +261,4 @@ UPDATE contact_inquiry_settings SET bg_image = 'media/contact/inquiry-background
 
 
 UPDATE brand_settings SET admin_logo = 'media/brand/logo.png', header_logo = 'media/brand/logo.png', footer_logo = 'media/brand/logo.png';
+UPDATE brand_settings SET favicon = 'media/brand/favicon.png' WHERE favicon IS NULL;
