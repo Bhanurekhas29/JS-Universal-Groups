@@ -309,3 +309,13 @@ select.ac-input { appearance: none; -webkit-appearance: none; padding-right: 2.6
 .uf-avail--ok { color: var(--color-accent-2); }
 .uf-avail--bad { color: var(--color-error); }
 .uf-avail--checking { color: var(--color-text-muted); font-weight: 500; }
+
+/* Legal pages: help boxes */
+.lgl-help, .lgl-date { border: 1px solid #b6d4f2; border-left: 4px solid #1a73e8; border-radius: var(--radius); background: #eaf3fd; color: #0b3a6e; padding: 0.8rem 1rem; }
+.lgl-help-title { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; font-weight: 700; color: #0b3a6e; }
+.lgl-help-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.lgl-help-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.8rem; font-size: 0.92rem; }
+.lgl-help-list code { min-width: 7.5rem; padding: 0.25rem 0.6rem; border-radius: 6px; background: #fff; border: 1px solid #b6d4f2; font-family: var(--font-mono, monospace); font-size: 0.88rem; font-weight: 700; color: #1a73e8; }
+.lgl-date { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.92rem; }
+.lgl-date svg { flex: none; margin-top: 2px; color: #1a73e8; }
+.lgl-date p { margin: 0; line-height: 1.5; }

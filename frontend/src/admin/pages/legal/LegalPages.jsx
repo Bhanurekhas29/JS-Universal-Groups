@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Info, CalendarClock } from 'lucide-react';
 import { api } from '../../../services/api.js';
 import { PageHeader, LoadState, Field } from '../../components/ui/Field.jsx';
 import { useAuth } from '../../AuthContext.jsx';
@@ -91,10 +92,21 @@ export default function LegalPages() {
                 <Field id={`lg-title-${p.slug}`} label="Title" error={errors[`${p.slug}_title`]}>
                   <input id={`lg-title-${p.slug}`} className="ac-input" maxLength={100} disabled={ro} value={p.title} onChange={(e) => patch('title', e.target.value)} />
                 </Field>
-                <Field id={`lg-body-${p.slug}`} label="Text" error={errors[`${p.slug}_body`]} hint={'Start a line with ## for a heading and with - for a bullet. Leave a blank line between paragraphs.'}>
+                <Field id={`lg-body-${p.slug}`} label="Text" error={errors[`${p.slug}_body`]}>
                   <textarea id={`lg-body-${p.slug}`} className="ac-input ac-textarea" rows={16} disabled={ro} value={p.body} onChange={(e) => patch('body', e.target.value)} />
                 </Field>
-                <p className="ac-hint">Last updated: {fmt(p.updated_on)}. The date changes by itself whenever you save a new title or text. Untick the box above to hide it from visitors.</p>
+                <div className="lgl-help" role="note">
+                  <p className="lgl-help-title"><Info size={18} aria-hidden="true" />How to format the text</p>
+                  <ul className="lgl-help-list">
+                    <li><code>## Heading</code><span>Starts a bold heading</span></li>
+                    <li><code>- Item</code><span>Makes a bullet point</span></li>
+                    <li><code>Blank line</code><span>Starts a new paragraph</span></li>
+                  </ul>
+                </div>
+                <div className="lgl-date">
+                  <CalendarClock size={18} aria-hidden="true" />
+                  <p><strong>Last updated: {fmt(p.updated_on)}</strong><br />Changes by itself whenever you save a new title or text. Untick "Show Last updated date" above to hide it from visitors.</p>
+                </div>
               </div>
               {!ro ? (
                 <div className="ac-savebar">
