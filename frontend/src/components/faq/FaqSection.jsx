@@ -56,7 +56,8 @@ export default function FaqSection({ page }) {
               <Reveal as="li" key={i} delay={(i % 5) * 70} className={`fq-item${isOpen ? ' is-open' : ''}`}>
                 <h3 className="fq-q">
                   <button type="button" className="fq-btn" aria-expanded={isOpen} aria-controls={`fq-${page}-${i}`} id={`fq-${page}-q${i}`} onClick={() => toggle(i)}>
-                    <span>{it.question}</span>
+                    <span className="fq-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="fq-text">{it.question}</span>
                     <Plus size={22} aria-hidden="true" className="fq-plus" />
                   </button>
                 </h3>
