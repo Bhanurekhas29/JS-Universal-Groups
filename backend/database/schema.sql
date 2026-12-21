@@ -619,3 +619,25 @@ CREATE TABLE IF NOT EXISTS legal_pages (
     sort_order SMALLINT     NOT NULL DEFAULT 0,
     PRIMARY KEY (slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- FAQ sections (one per website page). Edited in Admin > Pages > FAQs.
+CREATE TABLE IF NOT EXISTS faq_settings (
+    page_key      VARCHAR(40)  NOT NULL,
+    heading       VARCHAR(150) NOT NULL,
+    visible       TINYINT(1)   NOT NULL DEFAULT 1,
+    initial_count TINYINT UNSIGNED NOT NULL DEFAULT 10,
+    more_label    VARCHAR(40)  NOT NULL DEFAULT 'Show more',
+    less_label    VARCHAR(40)  NOT NULL DEFAULT 'Show less',
+    PRIMARY KEY (page_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS faq_items (
+    id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    page_key   VARCHAR(40)  NOT NULL,
+    question   VARCHAR(300) NOT NULL,
+    answer     TEXT         NOT NULL,
+    visible    TINYINT(1)   NOT NULL DEFAULT 1,
+    sort_order SMALLINT     NOT NULL DEFAULT 0,
+    PRIMARY KEY (id),
+    KEY idx_faq_page (page_key, sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

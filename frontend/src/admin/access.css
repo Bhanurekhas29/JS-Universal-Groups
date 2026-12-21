@@ -319,3 +319,7 @@ select.ac-input { appearance: none; -webkit-appearance: none; padding-right: 2.6
 .lgl-date { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.92rem; }
 .lgl-date svg { flex: none; margin-top: 2px; color: #1a73e8; }
 .lgl-date p { margin: 0; line-height: 1.5; }
+
+/* FAQs admin: question and answer stacked in one row */
+.fq-fields { display: grid; gap: 0.6rem; }
+.fq-list li { align-items: start; }
