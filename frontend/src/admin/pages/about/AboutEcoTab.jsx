@@ -44,7 +44,7 @@ export default function AboutEcoTab() {
   const patch = (i, p) => { setCards((l) => l.map((c, n) => (n === i ? { ...c, ...p } : c))); clearErr(`card_${i}_title`, `card_${i}_icon`); };
   const move = (i, d) => { setCards((l) => { const n = [...l]; const j = i + d; if (j < 0 || j >= n.length) return l; [n[i], n[j]] = [n[j], n[i]]; return n; }); resetCardErrors(); };
   const remove = (i) => { setCards((l) => l.filter((_, n) => n !== i)); resetCardErrors(); };
-  const add = () => { paging.gotoLast('cards', cards.length + 1); setCards((l) => [...l, { icon: 'briefcase', title: '', description: '', btn_label: '', btn_page_key: 'overseas_jobs', visible: true }]); resetCardErrors(); setTimeout(() => document.getElementById(`ae-card_${cards.length}_title`)?.focus(), 0); };
+  const add = () => { paging.gotoLast('cards', cards.length + 1); setCards((l) => [...l, { icon: 'briefcase', title: '', description: '', btn_label: '', btn_page_key: 'overseas_jobs', btn_url: '', visible: true }]); resetCardErrors(); setTimeout(() => document.getElementById(`ae-card_${cards.length}_title`)?.focus(), 0); };
 
   function validate() {
     const e = {};
@@ -119,6 +119,8 @@ export default function AboutEcoTab() {
                         {pages.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
                       </select>
                     </div>
+                    <input className="ac-input" aria-label="Custom link" placeholder="Custom link (optional, overrides the page), e.g. /contact?division=Charitable Trust Enquiry" maxLength={200} disabled={ro} value={c.btn_url || ''} onChange={(e) => patch(i, { btn_url: e.target.value })} />
+                    {errors[`card_${i}_btn_url`] && <p className="ac-error" role="alert">{errors[`card_${i}_btn_url`]}</p>}
                     <label className="ac-switch hd-vis"><input type="checkbox" checked={c.visible} disabled={ro} onChange={(e) => patch(i, { visible: e.target.checked })} /><span>Visible</span></label>
                     <div className="hd-move">
                       <button type="button" className="ac-iconbtn" aria-label="Move up" disabled={ro || i === 0} onClick={() => move(i, -1)}><ArrowUp size={18} /></button>

@@ -33,12 +33,15 @@ $icons = job_icon_keys();
 $cards = [];
 foreach ($posted as $i => $p) {
     $p = is_array($p) ? $p : [];
-    $c = ['icon' => (string)($p['icon'] ?? ''), 'title' => $clean($p['title'] ?? ''), 'description' => $clean($p['description'] ?? ''), 'btn_label' => $clean($p['btn_label'] ?? ''), 'btn_page_key' => (string)($p['btn_page_key'] ?? ''), 'visible' => !empty($p['visible']) ? 1 : 0];
+    $c = ['icon' => (string)($p['icon'] ?? ''), 'title' => $clean($p['title'] ?? ''), 'description' => $clean($p['description'] ?? ''), 'btn_label' => $clean($p['btn_label'] ?? ''), 'btn_page_key' => (string)($p['btn_page_key'] ?? ''), 'btn_url' => trim((string)($p['btn_url'] ?? '')), 'visible' => !empty($p['visible']) ? 1 : 0];
     if ($c['title'] === '') {
         $errors["card_{$i}_title"] = 'Title is required.';
     }
     if (!isset(site_pages()[$c['btn_page_key']])) {
         $c['btn_page_key'] = 'overseas_jobs';
+    }
+    if ($c['btn_url'] !== '' && (strlen($c['btn_url']) > 200 || !preg_match('#^(/[^\s]*|https?://[^\s]+)$#i', $c['btn_url']))) {
+        $errors["card_{$i}_btn_url"] = 'Enter a link that starts with / or https://.';
     }
     foreach (['title' => 100, 'description' => 400, 'btn_label' => 60] as $f => $max) {
         if (mb_strlen($c[$f]) > $max) {
@@ -60,9 +63,9 @@ $pdo->beginTransaction();
 try {
     $pdo->prepare('UPDATE about_eco_settings SET heading=?, initial_count=?, more_label=?, less_label=? WHERE id = 1')->execute([$t['heading'], $initial, $t['more_label'], $t['less_label']]);
     $pdo->exec('DELETE FROM about_eco_cards');
-    $ins = $pdo->prepare('INSERT INTO about_eco_cards (icon, title, description, btn_label, btn_page_key, visible, sort_order) VALUES (?,?,?,?,?,?,?)');
+    $ins = $pdo->prepare('INSERT INTO about_eco_cards (icon, title, description, btn_label, btn_page_key, btn_url, visible, sort_order) VALUES (?,?,?,?,?,?,?,?)');
     foreach ($cards as $i => $c) {
-        $ins->execute([$c['icon'], $c['title'], $n($c['description']), $n($c['btn_label']), $c['btn_page_key'], $c['visible'], $i + 1]);
+        $ins->execute([$c['icon'], $c['title'], $n($c['description']), $n($c['btn_label']), $c['btn_page_key'], $n($c['btn_url']), $c['visible'], $i + 1]);
     }
     $pdo->commit();
 } catch (Throwable $e) {

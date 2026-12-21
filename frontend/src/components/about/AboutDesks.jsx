@@ -28,18 +28,18 @@ export default function AboutDesks() {
     <section className="ad" ref={ref} aria-label="Our desks">
       <div className="ad-wrap">
         {heading && <Reveal variant="zoom" className="ax-center"><h2 className="ax-ribbon">{heading}</h2></Reveal>}
-        <ul className="ad-grid">
+        <Reveal as="ul" className="ad-grid seq">
           {data.cards.slice(0, visibleCount).map((c, i) => (
-            <Reveal as="li" key={`${i}-${c.title}`} delay={(i % 2) * 100} className="ad-card">
+            <li key={`${i}-${c.title}`} className="ad-card" style={{ '--i': i % 3 }}>
               {c.label && <p className="ad-label">{c.label}</p>}
               <h3 className="ad-title">{c.title}</h3>
               {c.description && <p className="ad-desc">{c.description}</p>}
               {c.number && (c.href
                 ? <a className="ad-wa" href={c.href} target="_blank" rel="noopener noreferrer">WhatsApp: {c.number}</a>
                 : <p className="ad-wa">WhatsApp: {c.number}</p>)}
-            </Reveal>
+            </li>
           ))}
-        </ul>
+        </Reveal>
         {data.cards.length > step && (
           <div className="ad-more">
             <button type="button" className="ad-morebtn" onClick={onToggle} aria-expanded={expanded}>

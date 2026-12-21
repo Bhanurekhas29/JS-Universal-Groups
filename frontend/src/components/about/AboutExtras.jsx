@@ -42,15 +42,15 @@ export function AboutStand() {
     <section className="ax ax--white" aria-labelledby="ax-st-title">
       <div className="ax-wrap">
         <Reveal variant="zoom" className="ax-center"><h2 id="ax-st-title" className="ax-ribbon">{d.heading}</h2></Reveal>
-        <ul className="ax-tiles">
+        <Reveal as="ul" className="ax-tiles seq">
           {d.tiles.map((t, i) => (
-            <Reveal as="li" key={`${i}-${t.title}`} delay={(i % 3) * 90} variant="flip" className="ax-tile">
+            <li key={`${i}-${t.title}`} className="ax-tile" style={{ '--i': i % 3 }}>
               <span className="ax-icon"><JobIcon name={t.icon} size={32} /></span>
               <h3 className="ax-tile-name">{t.title}</h3>
               {t.description && <p className="ax-tile-desc">{t.description}</p>}
-            </Reveal>
+            </li>
           ))}
-        </ul>
+        </Reveal>
       </div>
     </section>
   );
@@ -75,15 +75,15 @@ export function AboutTrust() {
           {d.activities.length > 0 && (
             <div className="ax-acts">
               {d.activities_heading && <Reveal><h3 className="ax-acts-title">{d.activities_heading}</h3></Reveal>}
-              <ul className="ax-acts-grid">
+              <Reveal as="ul" className="ax-acts-grid seq">
                 {d.activities.map((a, i) => (
-                  <Reveal as="li" key={i} delay={(i % 3) * 90} className="ax-act">
+                  <li key={i} className="ax-act" style={{ '--i': i % 3 }}>
                     <h4>{a.title}</h4>
                     {(a.place || a.date) && <p className="ax-act-meta">{[a.place, a.date].filter(Boolean).join(' · ')}</p>}
                     {a.description && <p>{a.description}</p>}
-                  </Reveal>
+                  </li>
                 ))}
-              </ul>
+              </Reveal>
             </div>
           )}
           {d.button && (

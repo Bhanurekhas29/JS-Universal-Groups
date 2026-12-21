@@ -12,3 +12,11 @@
 .reveal--blur { transform: translateY(14px); filter: blur(8px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease; }
 .reveal--blur.is-in { filter: none; }
 @media (prefers-reduced-motion: reduce) { .reveal--blur { filter: none; } }
+
+/* Cards appearing one after another: put .seq on a Reveal list and set --i on each child.
+   Pass --i as the position within a row (index % 3) so "show more" cards never wait long. Hover keeps working after the entrance. */
+.seq.reveal, .seq.reveal.is-in { opacity: 1; transform: none; }
+.seq:not(.is-in) > * { opacity: 0; }
+.seq.is-in > * { animation: seq-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i) * 0.28s); }
+@keyframes seq-rise { from { opacity: 0; transform: translateY(40px) scale(0.94); } }
+@media (prefers-reduced-motion: reduce) { .seq:not(.is-in) > *, .seq.is-in > * { opacity: 1; animation: none; } }

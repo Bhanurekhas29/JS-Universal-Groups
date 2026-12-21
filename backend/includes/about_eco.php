@@ -17,5 +17,5 @@ function load_about_eco_settings(): array
 function load_about_eco_cards(): array
 {
     $rows = db()->query('SELECT * FROM about_eco_cards ORDER BY sort_order, id')->fetchAll();
-    return array_map(fn($r) => ['icon' => $r['icon'], 'title' => $r['title'], 'description' => (string)$r['description'], 'btn_label' => (string)$r['btn_label'], 'btn_page_key' => (string)($r['btn_page_key'] ?: 'overseas_jobs'), 'visible' => (bool)$r['visible']], $rows);
+    return array_map(fn($r) => ['icon' => $r['icon'], 'title' => $r['title'], 'description' => (string)$r['description'], 'btn_label' => (string)$r['btn_label'], 'btn_page_key' => (string)($r['btn_page_key'] ?: 'overseas_jobs'), 'btn_url' => (string)($r['btn_url'] ?? ''), 'visible' => (bool)$r['visible']], $rows);
 }

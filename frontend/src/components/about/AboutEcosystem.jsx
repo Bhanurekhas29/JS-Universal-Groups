@@ -29,16 +29,16 @@ export default function AboutEcosystem() {
       <div className="ae-wrap">
         <Reveal><h2 id="ae-title" className="ae-title">{data.heading}</h2></Reveal>
         {data.cards.length > 0 && (
-          <ul className="ae-grid">
+          <Reveal as="ul" className="ae-grid seq">
             {data.cards.slice(0, visibleCount).map((c, i) => (
-              <Reveal as="li" key={`${i}-${c.title}`} delay={(i % 3) * 90} className="ae-card">
+              <li key={`${i}-${c.title}`} className="ae-card" style={{ '--i': i % 3 }}>
                 <span className="ae-icon"><JobIcon name={c.icon} size={36} strokeWidth={2} /></span>
                 <h3 className="ae-name">{c.title}</h3>
                 {c.description && <p className="ae-desc">{c.description}</p>}
                 {c.button && <Link className="ae-btn" to={c.button.href}><span>{c.button.label}</span><ArrowRight size={18} aria-hidden="true" /></Link>}
-              </Reveal>
+              </li>
             ))}
-          </ul>
+          </Reveal>
         )}
         {data.cards.length > step && (
           <div className="ae-more">

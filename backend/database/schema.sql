@@ -516,6 +516,7 @@ CREATE TABLE IF NOT EXISTS about_eco_cards (
     description VARCHAR(400) NULL,
     btn_label   VARCHAR(60)  NULL,
     btn_page_key VARCHAR(40) NULL,
+    btn_url     VARCHAR(200) NULL,
     visible     TINYINT(1)   NOT NULL DEFAULT 1,
     sort_order  SMALLINT     NOT NULL DEFAULT 0,
     PRIMARY KEY (id)

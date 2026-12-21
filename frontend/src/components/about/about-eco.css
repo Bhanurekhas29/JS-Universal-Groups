@@ -4,8 +4,8 @@
 .ae-title { margin: 0 0 1.6rem; font-size: clamp(1.55rem, 5vw, 2.25rem); font-weight: 600; color: var(--color-text); text-wrap: balance; }
 .ae-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
 .ae-card { padding: 1.6rem 1.4rem 1.8rem; background: var(--color-background); border: 1px solid var(--color-border); border-radius: 16px; }
-.ae-card.reveal.is-in { transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; transition-delay: 0ms !important; }
-.ae-card.reveal.is-in:hover { transform: translateY(-6px); border-color: var(--color-accent); box-shadow: 0 16px 34px rgba(7, 24, 48, 0.14); }
+.ae-card { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.ae-card:hover { transform: translateY(-6px); border-color: var(--color-accent); box-shadow: 0 16px 34px rgba(7, 24, 48, 0.14); }
 .ae-icon { display: inline-flex; margin-bottom: 1.1rem; color: var(--color-accent); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .ae-card:hover .ae-icon { transform: scale(1.15) rotate(-6deg); }
 .ae-name { margin: 0 0 0.9rem; font-size: clamp(1.3rem, 4.4vw, 1.6rem); font-weight: 600; line-height: 1.25; color: var(--color-text); }
