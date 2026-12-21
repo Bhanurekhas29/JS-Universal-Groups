@@ -26,7 +26,7 @@ foreach ($rows as $r) {
     if (mb_strlen($body) > LEGAL_BODY_MAX) {
         $errors["{$slug}_body"] = 'Text is too long (limit ' . LEGAL_BODY_MAX . ' characters).';
     }
-    $clean[$slug] = [$title, trim($body), !empty($r['visible']) ? 1 : 0];
+    $clean[$slug] = [$title, trim($body), !empty($r['visible']) ? 1 : 0, !empty($r['show_date']) ? 1 : 0];
 }
 if ($errors) {
     json_error('Please fix the highlighted fields.', 422, ['errors' => $errors]);
@@ -36,9 +36,9 @@ $old = [];
 foreach (load_legal_pages() as $p) {
     $old[$p['slug']] = $p;
 }
-$up = db()->prepare('UPDATE legal_pages SET title = ?, body = ?, visible = ?, updated_on = ? WHERE slug = ?');
+$up = db()->prepare('UPDATE legal_pages SET title = ?, body = ?, visible = ?, show_date = ?, updated_on = ? WHERE slug = ?');
 foreach ($clean as $slug => $v) {
     $changed = !isset($old[$slug]) || $old[$slug]['title'] !== $v[0] || $old[$slug]['body'] !== $v[1];
-    $up->execute([$v[0], $v[1], $v[2], $changed ? date('Y-m-d') : ($old[$slug]['updated_on'] ?: null), $slug]);
+    $up->execute([$v[0], $v[1], $v[2], $v[3], $changed ? date('Y-m-d') : ($old[$slug]['updated_on'] ?: null), $slug]);
 }
 json_response(['success' => true, 'message' => 'Legal pages saved', 'items' => load_legal_pages()]);

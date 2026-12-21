@@ -83,6 +83,10 @@ export default function LegalPages() {
                   <input type="checkbox" checked={p.visible} disabled={ro} onChange={(e) => patch('visible', e.target.checked)} />
                   <span>Visible on the website</span>
                 </label>
+                <label className="ac-switch">
+                  <input type="checkbox" checked={p.show_date} disabled={ro} onChange={(e) => patch('show_date', e.target.checked)} />
+                  <span>Show "Last updated" date in the popup</span>
+                </label>
                 <p className="ac-hint">{p.visible ? 'Its link shows in the website footer.' : 'Hidden: its link is removed from the website footer and the popup will not open.'}</p>
                 <Field id={`lg-title-${p.slug}`} label="Title" error={errors[`${p.slug}_title`]}>
                   <input id={`lg-title-${p.slug}`} className="ac-input" maxLength={100} disabled={ro} value={p.title} onChange={(e) => patch('title', e.target.value)} />
@@ -90,7 +94,7 @@ export default function LegalPages() {
                 <Field id={`lg-body-${p.slug}`} label="Text" error={errors[`${p.slug}_body`]} hint={'Start a line with ## for a heading and with - for a bullet. Leave a blank line between paragraphs.'}>
                   <textarea id={`lg-body-${p.slug}`} className="ac-input ac-textarea" rows={16} disabled={ro} value={p.body} onChange={(e) => patch('body', e.target.value)} />
                 </Field>
-                <p className="ac-hint">Last updated: {fmt(p.updated_on)}. The date changes by itself whenever you save a new title or text.</p>
+                <p className="ac-hint">Last updated: {fmt(p.updated_on)}. The date changes by itself whenever you save a new title or text. Untick the box above to hide it from visitors.</p>
               </div>
               {!ro ? (
                 <div className="ac-savebar">

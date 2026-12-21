@@ -615,6 +615,7 @@ CREATE TABLE IF NOT EXISTS legal_pages (
     updated_on DATE         NULL,
     body       MEDIUMTEXT   NULL,
     visible    TINYINT(1)   NOT NULL DEFAULT 1,
+    show_date  TINYINT(1)   NOT NULL DEFAULT 1,
     sort_order SMALLINT     NOT NULL DEFAULT 0,
     PRIMARY KEY (slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
