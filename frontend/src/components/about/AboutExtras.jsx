@@ -5,6 +5,7 @@ import { JobIcon } from '../../config/jobIcons.jsx';
 import { mediaUrl } from '../../config/brand.js';
 import Reveal from '../ui/Reveal.jsx';
 import './about-extras.css';
+import '../banner/banner.css';
 
 // About page: Company Overview, What We Stand For, Charitable Trust band and Connect banner.
 // Content is edited in Admin > Pages > About; a section with nothing to show renders nothing.
@@ -100,27 +101,24 @@ export function AboutConnect() {
   const d = useAboutSections()?.connect;
   if (!d) return null;
   return (
-    <section className="ax-cn" aria-labelledby="ax-cn-title">
-      <div className="ax-wrap ax-cn-in">
-        <Reveal variant="left" className="ax-cn-text">
-          <h2 id="ax-cn-title" className="ax-title">{d.heading}</h2>
-          {d.paragraph && <p className="ax-para">{d.paragraph}</p>}
-        </Reveal>
+    <section className="cb" aria-labelledby="ax-cn-title">
+      <Reveal variant="zoom" className="cb-box">
+        <div className="cb-text">
+          <h2 id="ax-cn-title" className="cb-title">{d.heading}</h2>
+          {d.paragraph && <p className="cb-para">{d.paragraph}</p>}
+        </div>
         {d.buttons.length > 0 && (
-          <div className="ax-cn-desks">
+          <div className="cb-actions">
             {d.buttons.map((b, i) => {
-              const inner = (<><span className="ax-cn-ico">{b.kind === 'whatsapp' ? <MessageSquareText size={22} aria-hidden="true" /> : <ArrowRight size={22} aria-hidden="true" />}</span><span className="ax-cn-label">{b.label}</span><ArrowRight size={18} aria-hidden="true" className="ax-cn-go" /></>);
-              return (
-                <Reveal key={i} delay={i * 120} variant="right" className="ax-cn-item">
-                  {b.external
-                    ? <a className="ax-cn-btn" href={b.href} target="_blank" rel="noopener noreferrer">{inner}</a>
-                    : <Link className="ax-cn-btn" to={b.href} state={{ toForm: true }}>{inner}</Link>}
-                </Reveal>
-              );
+              const inner = (<>{b.kind === 'whatsapp' && <MessageSquareText size={20} aria-hidden="true" className="cb-ico" />}<span>{b.label}</span></>);
+              const cls = `cb-btn cb-btn--${b.tone}`;
+              return b.external
+                ? <a key={i} className={cls} href={b.href} target="_blank" rel="noopener noreferrer">{inner}</a>
+                : <Link key={i} className={cls} to={b.href} state={{ toForm: true }}>{inner}</Link>;
             })}
           </div>
         )}
-      </div>
+      </Reveal>
     </section>
   );
 }
