@@ -42,7 +42,7 @@ ON DUPLICATE KEY UPDATE page_key = page_key;
 -- Footer starting content (from the design screenshot; edited in Admin > Pages > Footer)
 
 INSERT INTO footer_settings (id, description, quick_links_title, destinations_title, offices_title, first_office_text, second_office_text, hours_text, copyright_text)
-VALUES (1, 'Universal Innovation For Your Future. Operating across Dubai & India to support European work permit pathways, real estate advisory (Renita Realtors), and public service (JS Universal Group of Charitable Trust).', 'Quick Links', 'European Destinations', 'Offices & Support Hours', 'Dubai Office (WhatsApp & Call)', 'India Desk (WhatsApp Support)', 'Mon – Sat: 9:30 AM – 7:00 PM (IST / GST)', '© {year} JS Universal Group of Companies LLC. All rights reserved.')
+VALUES (1, 'Universal Innovation For Your Future. Operating across Dubai & India to support European work permit pathways, real estate advisory (Renita Realtors), and public service (JS Universal Groups of Charitable Trust).', 'Quick Links', 'European Destinations', 'Offices & Support Hours', 'Dubai Office (WhatsApp & Call)', 'India Desk (WhatsApp Support)', 'Mon – Sat: 9:30 AM – 7:00 PM (IST / GST)', '© {year} JS Universal Group of Companies LLC. All rights reserved.')
 ON DUPLICATE KEY UPDATE id = id;
 -- Run once on a fresh database (footer_items has no unique key):
 INSERT INTO footer_items (kind, label, tone, target_type, page_key, url, visible, sort_order) VALUES
@@ -85,7 +85,7 @@ ON DUPLICATE KEY UPDATE id = id;
 DELETE FROM division_cards;
 INSERT INTO division_cards (image, alt, label, title, description, btn_label, btn_type, btn_page_key, side_text, visible, sort_order) VALUES
  ('media/divisions/european-logistics.png', 'European logistics warehouse with delivery trucks', 'JS Universal Immigration & Careers', 'European Job Opportunities & Work Permits', 'Work permit assistance, documentation verification, and employer-aligned placement across Poland, Romania, Norway, Netherlands, Czech Republic, Bulgaria, Albania, and Serbia.', 'Browse Job Sectors', 'page', 'overseas_jobs', '8 Key Sectors', 1, 1),
- ('media/divisions/charitable-trust.jpg', 'A hand giving a red heart to another hand', 'JS Universal Group · Social Initiative', 'Charitable Trust', 'Supporting meaningful community initiatives through charitable activities and social welfare efforts, with a focus on making a positive difference in people''s lives.', 'Explore Charitable Trust', 'page', 'charitable_trust', 'Europe · UAE · India', 1, 2),
+ ('media/divisions/charitable-trust.jpg', 'A hand giving a red heart to another hand', 'JS Universal Groups · Social Initiative', 'Charitable Trust', 'Supporting meaningful community initiatives through charitable activities and social welfare efforts, with a focus on making a positive difference in people''s lives.', 'Explore Charitable Trust', 'page', 'charitable_trust', 'Europe · UAE · India', 1, 2),
  ('media/divisions/dubai-villas.png', 'Dubai villa community with the city skyline', 'Renita Realtors · A Venture of JS Universal Groups', 'Property, Land & International Real Estate Consultants', 'Curated residential villas, commercial spaces, and high-growth land investments across Dubai, UAE and India—backed by transparent title due diligence.', 'Explore Properties', 'page', 'real_estate', 'Europe · UAE · India', 1, 3);
 
 -- Target European Destinations starting content (from the design screenshot; edited in Admin > Pages > Home > Destinations)
@@ -211,7 +211,7 @@ INSERT INTO realestate_form_types (label, visible, sort_order) VALUES ('Resident
 
 -- About hero (from the approved design; edited in Admin > Pages > About > Hero)
 INSERT INTO about_hero_settings (id, pill, heading, paragraph, photo, photo_alt)
-VALUES (1, 'Universal Innovation for Your Future', 'Rooted in Trust, Experience & Professional Support', 'Operating seamlessly between Dubai, UAE and India, JS Universal Group of Companies LLC unites international career mobility, Renita Realtors property advisory, and community service through the JS Universal Group of Charitable Trust.', 'media/about/hero-photo.jpg', 'Two advisors reviewing documents in a Dubai office')
+VALUES (1, 'Universal Innovation for Your Future', 'Rooted in Trust, Experience & Professional Support', 'Operating seamlessly between Dubai, UAE and India, JS Universal Group of Companies LLC unites international career mobility, Renita Realtors property advisory, and community service through the JS Universal Groups of Charitable Trust.', 'media/about/hero-photo.jpg', 'Two advisors reviewing documents in a Dubai office')
 ON DUPLICATE KEY UPDATE id = id;
 
 -- About desk cards (from the approved design; edited in Admin > Pages > About > Desks)
@@ -227,7 +227,7 @@ DELETE FROM about_eco_cards;
 INSERT INTO about_eco_cards (icon, title, description, visible, sort_order) VALUES
  ('briefcase','Overseas Career Support','We have supported numerous successful candidates now working across Europe. Our advisors provide honest eligibility assessments, accurate documentation, and step-by-step guidance from application to joining.',1,1),
  ('building','Renita Realtors','A dedicated venture of JS Universal Groups specializing in Property, Land, and Investment across Coimbatore—serving families, NRIs, and institutional buyers with verified listings.',1,2),
- ('handheart','Charitable Trust','JS Universal Group of Charitable Trust is a government-registered public-service initiative committed to helping communities, supporting education, and building a better tomorrow together.',1,3);
+ ('handheart','Charitable Trust','JS Universal Groups of Charitable Trust is a government-registered public-service initiative committed to helping communities, supporting education, and building a better tomorrow together.',1,3);
 
 -- Real Estate featured portfolio (from the approved design; edited in Admin > Pages > Real Estate > Portfolio)
 INSERT INTO realestate_portfolio_settings (id, heading, subtitle, all_label, initial_count, more_label, less_label) VALUES (1, 'Featured Coimbatore Portfolio', 'Verified residential villas, DTCP/RERA-approved plots, and commercial land across Coimbatore curated by Renita Realtors.', 'All Coimbatore', 6, 'Show more', 'Show less') ON DUPLICATE KEY UPDATE id = id;
@@ -292,7 +292,7 @@ UPDATE hero_slides SET alt = 'Prague skyline with Charles Bridge and the Vltava 
 -- Three divisions
 UPDATE divisions_settings SET
   heading   = 'Three Core Services. One Trusted Group.',
-  paragraph = 'From overseas career opportunities to property advisory and charitable initiatives, JS Universal Group brings its services together under one organisation.'
+  paragraph = 'From overseas career opportunities to property advisory and charitable initiatives, JS Universal Groups brings its services together under one organisation.'
 WHERE id = 1;
 UPDATE division_cards SET
   alt = 'Warehouse team and a forklift loading trucks at a European logistics hub',
@@ -308,7 +308,7 @@ UPDATE division_cards SET
 WHERE btn_page_key = 'charitable_trust';
 UPDATE division_cards SET
   alt = 'Aerial view of modern villas along palm-lined streets in a residential community',
-  label = 'Renita Realtors · A Venture of JS Universal Group'
+  label = 'Renita Realtors · A Venture of JS Universal Groups'
 WHERE btn_page_key = 'real_estate';
 
 -- Target European destinations
@@ -346,12 +346,12 @@ UPDATE footer_items SET label = 'Real Estate (Renita Realtors)' WHERE kind = 'qu
 
 -- SEO (Admin > Access Control > SEO Settings)
 INSERT INTO seo_settings (page_key, meta_title, meta_description) VALUES
- ('home', 'Overseas Jobs in Europe & Real Estate | JS Universal Group', 'Discover overseas job consultancy for Europe, real estate advisory through Renita Realtors, and charitable initiatives by JS Universal Group. Contact our team.')
+ ('home', 'Overseas Jobs in Europe & Real Estate | JS Universal Groups', 'Discover overseas job consultancy for Europe, real estate advisory through Renita Realtors, and charitable initiatives by JS Universal Groups. Contact our team.')
 ON DUPLICATE KEY UPDATE meta_title = VALUES(meta_title), meta_description = VALUES(meta_description);
 
 -- FAQ sections. Home FAQs come from "JS_Universal_Homepage_SEO_Content.docx" (questions 5 and 6 are marked [CONFIRM] in the document).
 INSERT INTO faq_settings (page_key, heading) VALUES
- ('home', 'JS Universal Group: Frequently Asked Questions'),
+ ('home', 'JS Universal Groups: Frequently Asked Questions'),
  ('overseas_jobs', 'Frequently Asked Questions'),
  ('real_estate', 'Frequently Asked Questions'),
  ('about', 'Frequently Asked Questions'),
@@ -361,22 +361,22 @@ ON DUPLICATE KEY UPDATE page_key = page_key;
 DELETE FROM faq_items WHERE page_key = 'home';
 INSERT INTO faq_items (page_key, question, answer, visible, sort_order) VALUES
  ('home', 'What is JS Universal Group of Companies LLC?', 'JS Universal Group of Companies LLC is a group operating from Dubai and India, with services covering overseas job consultancy for Europe, real estate advisory through Renita Realtors, and charitable initiatives.', 1, 1),
- ('home', 'What overseas job opportunities does JS Universal Group support?', 'We assist candidates exploring overseas job opportunities in categories such as driving, warehousing, hospitality, technical roles, nursing, general work and manufacturing.', 1, 2),
+ ('home', 'What overseas job opportunities does JS Universal Groups support?', 'We assist candidates exploring overseas job opportunities in categories such as driving, warehousing, hospitality, technical roles, nursing, general work and manufacturing.', 1, 2),
  ('home', 'Which European countries do you cover for jobs abroad?', 'We currently support opportunities in Poland, Romania, Norway, the Netherlands, the Czech Republic, Bulgaria, Albania and Serbia. Contact our team to confirm current opportunities and destination availability.', 1, 3),
- ('home', 'Does JS Universal Group help with work permits to work abroad?', 'Yes. As an overseas job consultancy, we help with document verification, work-permit applications and employer-aligned placement. Each country''s authorities approve permits, so we cannot guarantee a permit or a job.', 1, 4),
- ('home', 'Can Indian candidates apply for overseas jobs through JS Universal Group?', 'Yes. Qualified candidates in India and the UAE can apply. Send your trade, experience and preferred country on WhatsApp or the enquiry form, and our team will tell you which roles may suit you.', 1, 5),
+ ('home', 'Does JS Universal Groups help with work permits to work abroad?', 'Yes. As an overseas job consultancy, we help with document verification, work-permit applications and employer-aligned placement. Each country''s authorities approve permits, so we cannot guarantee a permit or a job.', 1, 4),
+ ('home', 'Can Indian candidates apply for overseas jobs through JS Universal Groups?', 'Yes. Qualified candidates in India and the UAE can apply. Send your trade, experience and preferred country on WhatsApp or the enquiry form, and our team will tell you which roles may suit you.', 1, 5),
  ('home', 'Can NRIs invest in property in India through Renita Realtors?', 'NRIs can contact Renita Realtors for information about property opportunities in India. Property purchases are subject to applicable Indian laws and regulations, which should be checked for each individual case.', 1, 6),
- ('home', 'How do I contact JS Universal Group?', 'WhatsApp or call our Dubai office on +971 54 206 8668 or our India desk on +91 63856 07316. You can also email jsuniversalgroupofcompaniesllc@gmail.com or send the enquiry form for a callback.', 1, 7);
+ ('home', 'How do I contact JS Universal Groups?', 'WhatsApp or call our Dubai office on +971 54 206 8668 or our India desk on +91 63856 07316. You can also email jsuniversalgroupofcompaniesllc@gmail.com or send the enquiry form for a callback.', 1, 7);
 
 -- Page-wise SEO content for Overseas Jobs, Real Estate, About and Contact (from the four SEO documents; "inquiry" written as "enquiry").
 -- Re-runnable: UPDATEs set exact values; FAQ rows are replaced.
 
 -- ===== Meta tags =====
 INSERT INTO seo_settings (page_key, meta_title, meta_description) VALUES
- ('overseas_jobs', 'Overseas Jobs & Work Permit Support | JS Universal Group', 'Explore overseas jobs in Europe with JS Universal Group. Get eligibility checks, document guidance and work-permit assistance from our Dubai and India teams.'),
+ ('overseas_jobs', 'Overseas Jobs & Work Permit Support | JS Universal Groups', 'Explore overseas jobs in Europe with JS Universal Groups. Get eligibility checks, document guidance and work-permit assistance from our Dubai and India teams.'),
  ('real_estate', 'Real Estate in Coimbatore | Renita Realtors', 'Explore villas, approved plots and commercial land in Coimbatore with Renita Realtors. Get property consultation, site visits and registration support.'),
- ('about', 'About JS Universal Group | Company Profile & Values', 'Get to know JS Universal Group of Companies LLC, operating between Dubai and India across international career mobility, property advisory and community service.'),
- ('contact', 'Contact JS Universal Group | Jobs & Property Enquiries', 'Contact JS Universal Group by phone, WhatsApp, email or enquiry form. Reach our Dubai or India team for career, property and trust-related enquiries.')
+ ('about', 'About JS Universal Groups | Company Profile & Values', 'Get to know JS Universal Group of Companies LLC, operating between Dubai and India across international career mobility, property advisory and community service.'),
+ ('contact', 'Contact JS Universal Groups | Jobs & Property Enquiries', 'Contact JS Universal Groups by phone, WhatsApp, email or enquiry form. Reach our Dubai or India team for career, property and trust-related enquiries.')
 ON DUPLICATE KEY UPDATE meta_title = VALUES(meta_title), meta_description = VALUES(meta_description);
 
 -- ===== Overseas Jobs =====
@@ -414,8 +414,8 @@ UPDATE support_steps SET description = 'Receive relevant pre-departure informati
 
 -- ===== Real Estate =====
 UPDATE realestate_hero_settings SET
-  eyebrow = 'A Venture of JS Universal Group',
-  badge_alt = 'Renita Realtors logo, a venture of JS Universal Group, Property Land Investment',
+  eyebrow = 'A Venture of JS Universal Groups',
+  badge_alt = 'Renita Realtors logo, a venture of JS Universal Groups, Property Land Investment',
   heading = 'Prime Real Estate & Land Investments in Coimbatore',
   paragraph = 'Whether you want a villa in Saravanampatti, DTCP-approved plots on Pollachi Road or commercial land on Avinashi Road, Renita Realtors, real estate consultants in Coimbatore, guide you from site visit to registration.',
   photo_alt = 'Aerial view of modern villas along palm-lined streets, with a city skyline behind'
@@ -444,13 +444,13 @@ SELECT 'Not sure yet', 1, 4 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM realestate
 
 -- ===== About =====
 UPDATE about_hero_settings SET
-  paragraph = 'JS Universal Group of Companies LLC operates between Dubai, UAE and India, bringing together international career mobility, property advisory through Renita Realtors, and community service through the JS Universal Group Charitable Trust.',
-  photo_alt = 'JS Universal Group consultants reviewing property plans and international career brochures in a Dubai office'
+  paragraph = 'JS Universal Group of Companies LLC operates between Dubai, UAE and India, bringing together international career mobility, property advisory through Renita Realtors, and community service through the JS Universal Groups Charitable Trust.',
+  photo_alt = 'JS Universal Groups consultants reviewing property plans and international career brochures in a Dubai office'
 WHERE id = 1;
 UPDATE about_eco_settings SET heading = 'The JS Universal Group of Companies Ecosystem' WHERE id = 1;
 UPDATE about_eco_cards SET description = 'We guide candidates exploring career opportunities in Europe with eligibility guidance, document support and assistance through the application process.' WHERE title = 'Overseas Career Support';
-UPDATE about_eco_cards SET description = 'Renita Realtors, a venture of JS Universal Group, provides property advisory support for individuals and families exploring property and land opportunities.' WHERE title = 'Renita Realtors';
-UPDATE about_eco_cards SET description = 'Through the JS Universal Group Charitable Trust, we aim to contribute to community welfare and support initiatives that create a positive impact.' WHERE title = 'Charitable Trust';
+UPDATE about_eco_cards SET description = 'Renita Realtors, a venture of JS Universal Groups, provides property advisory support for individuals and families exploring property and land opportunities.' WHERE title = 'Renita Realtors';
+UPDATE about_eco_cards SET description = 'Through the JS Universal Groups Charitable Trust, we aim to contribute to community welfare and support initiatives that create a positive impact.' WHERE title = 'Charitable Trust';
 UPDATE about_desks SET description = 'Our Dubai team coordinates international employer partnerships, European career support and property advisory enquiries.' WHERE desk = 'dubai';
 UPDATE about_desks SET description = 'Our India team supports candidate enquiries, documentation coordination, property-related enquiries and communication regarding charitable trust activities.' WHERE desk = 'india';
 
@@ -477,18 +477,18 @@ SELECT 'General Enquiry', 1, 4 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM contact
 -- ===== FAQs =====
 UPDATE faq_settings SET heading = 'Overseas Jobs: Frequently Asked Questions' WHERE page_key = 'overseas_jobs';
 UPDATE faq_settings SET heading = 'Coimbatore Real Estate: Frequently Asked Questions' WHERE page_key = 'real_estate';
-UPDATE faq_settings SET heading = 'About JS Universal Group: Frequently Asked Questions' WHERE page_key = 'about';
-UPDATE faq_settings SET heading = 'JS Universal Group Contact: Frequently Asked Questions' WHERE page_key = 'contact';
+UPDATE faq_settings SET heading = 'About JS Universal Groups: Frequently Asked Questions' WHERE page_key = 'about';
+UPDATE faq_settings SET heading = 'JS Universal Groups Contact: Frequently Asked Questions' WHERE page_key = 'contact';
 
 DELETE FROM faq_items WHERE page_key IN ('overseas_jobs', 'real_estate', 'about', 'contact');
 INSERT INTO faq_items (page_key, question, answer, visible, sort_order) VALUES
- ('overseas_jobs', 'How can I apply for overseas jobs through JS Universal Group?', 'Explore the job categories listed on this page and select the relevant enquiry option. Share your job role, experience and preferred country with our team. We can then guide you through the applicable eligibility, documentation and application steps.', 1, 1),
- ('overseas_jobs', 'Can Indian candidates apply for jobs abroad through JS Universal Group?', 'Candidates based in India can contact our India desk to enquire about overseas employment opportunities. Eligibility depends on the job role, qualifications, experience and destination-country requirements.', 1, 2),
+ ('overseas_jobs', 'How can I apply for overseas jobs through JS Universal Groups?', 'Explore the job categories listed on this page and select the relevant enquiry option. Share your job role, experience and preferred country with our team. We can then guide you through the applicable eligibility, documentation and application steps.', 1, 1),
+ ('overseas_jobs', 'Can Indian candidates apply for jobs abroad through JS Universal Groups?', 'Candidates based in India can contact our India desk to enquire about overseas employment opportunities. Eligibility depends on the job role, qualifications, experience and destination-country requirements.', 1, 2),
  ('overseas_jobs', 'What documents do I need to apply for overseas jobs?', 'Commonly required documents may include a valid passport, experience certificates and relevant educational or trade qualifications. Driving licences, professional registration, translations and attestation may also be required depending on the role and destination.', 1, 3),
- ('overseas_jobs', 'Does JS Universal Group help with work permits and work visas?', 'Our team provides guidance on document preparation and the work-permit and visa application process. Final decisions are made by the relevant authorities, and approval cannot be guaranteed.', 1, 4),
+ ('overseas_jobs', 'Does JS Universal Groups help with work permits and work visas?', 'Our team provides guidance on document preparation and the work-permit and visa application process. Final decisions are made by the relevant authorities, and approval cannot be guaranteed.', 1, 4),
  ('overseas_jobs', 'Do these jobs come with visa sponsorship?', 'Visa sponsorship depends on the employer, job role and destination-country requirements. Contact our team to check whether sponsorship is included in a specific vacancy before proceeding.', 1, 5),
 
- ('real_estate', 'What does Renita Realtors offer in Coimbatore?', 'Renita Realtors, a venture of JS Universal Group, offers residential villas, approved plots and commercial land in Coimbatore. Our real estate consultants arrange property consultation, site visits and document checks from enquiry to registration.', 1, 1),
+ ('real_estate', 'What does Renita Realtors offer in Coimbatore?', 'Renita Realtors, a venture of JS Universal Groups, offers residential villas, approved plots and commercial land in Coimbatore. Our real estate consultants arrange property consultation, site visits and document checks from enquiry to registration.', 1, 1),
  ('real_estate', 'Are the residential plots offered by Renita Realtors DTCP-approved?', 'Approval status depends on the individual project. We share the applicable DTCP layout approval details and RERA registration information, where required, for each property. Buyers should independently verify these details before making a purchase.', 1, 2),
  ('real_estate', 'What are the starting prices for villas, plots and commercial land in Coimbatore?', 'Villas start from ₹85 lakh, approved plots from ₹18 lakh and commercial land from ₹1.2 crore. Final prices depend on the property and are confirmed in writing.', 1, 3),
  ('real_estate', 'How do I buy a villa or plot in Coimbatore through Renita Realtors?', 'Share your locality, property type and budget. An advisor sends verified layouts and arranges a site visit. We then help you check the documents and guide you through booking and registration.', 1, 4),
@@ -497,15 +497,15 @@ INSERT INTO faq_items (page_key, question, answer, visible, sort_order) VALUES
  ('real_estate', 'Does Renita Realtors offer commercial properties in Coimbatore?', 'Yes. Renita Realtors features commercial land and property opportunities, including options along Avinashi Road. Contact our team for current availability and property details.', 1, 7),
 
  ('about', 'What is JS Universal Group of Companies LLC?', 'JS Universal Group of Companies LLC is a group operating between Dubai, UAE and India, bringing together international career mobility, property advisory through Renita Realtors and community service through its charitable trust.', 1, 1),
- ('about', 'Where is JS Universal Group based?', 'JS Universal Group operates between Dubai, UAE and India, with its services and business activities connecting these markets with supported international destinations.', 1, 2),
- ('about', 'What is Renita Realtors?', 'Renita Realtors is a property advisory venture of JS Universal Group, supporting individuals and families exploring property and land opportunities in its service markets.', 1, 3),
- ('about', 'Does the group have a charitable trust?', 'Yes. Community service is carried out through the JS Universal Group Charitable Trust.', 1, 4),
+ ('about', 'Where is JS Universal Groups based?', 'JS Universal Groups operates between Dubai, UAE and India, with its services and business activities connecting these markets with supported international destinations.', 1, 2),
+ ('about', 'What is Renita Realtors?', 'Renita Realtors is a property advisory venture of JS Universal Groups, supporting individuals and families exploring property and land opportunities in its service markets.', 1, 3),
+ ('about', 'Does the group have a charitable trust?', 'Yes. Community service is carried out through the JS Universal Groups Charitable Trust.', 1, 4),
  ('about', 'What does the charitable trust do?', 'The trust helps communities and supports education. See the Charitable Trust page for its current charitable works.', 1, 5),
- ('about', 'How can I contact JS Universal Group?', 'Call or WhatsApp +971 54 206 8668 (Dubai) or +91 63856 07316 (India), or email jsuniversalgroupofcompaniesllc@gmail.com.', 1, 6),
+ ('about', 'How can I contact JS Universal Groups?', 'Call or WhatsApp +971 54 206 8668 (Dubai) or +91 63856 07316 (India), or email jsuniversalgroupofcompaniesllc@gmail.com.', 1, 6),
 
- ('contact', 'What is the JS Universal Group contact number?', 'You can contact our Dubai desk at +971 54 206 8668 or our India desk at +91 63856 07316.', 1, 1),
- ('contact', 'Can I contact JS Universal Group on WhatsApp?', 'Yes. Use the Message Dubai Desk or Message India Desk button on this page to start a WhatsApp conversation with the respective team.', 1, 2),
- ('contact', 'What is the JS Universal Group email address?', 'You can email us at jsuniversalgroupofcompaniesllc@gmail.com for general and service-related enquiries.', 1, 3),
+ ('contact', 'What is the JS Universal Groups contact number?', 'You can contact our Dubai desk at +971 54 206 8668 or our India desk at +91 63856 07316.', 1, 1),
+ ('contact', 'Can I contact JS Universal Groups on WhatsApp?', 'Yes. Use the Message Dubai Desk or Message India Desk button on this page to start a WhatsApp conversation with the respective team.', 1, 2),
+ ('contact', 'What is the JS Universal Groups email address?', 'You can email us at jsuniversalgroupofcompaniesllc@gmail.com for general and service-related enquiries.', 1, 3),
  ('contact', 'How do I contact Renita Realtors?', 'Select Property Enquiry: Renita Realtors in the enquiry form, or contact the relevant desk through WhatsApp.', 1, 4),
  ('contact', 'When will I get a reply?', 'Our team replies to form enquiries within one business day.', 1, 5),
  ('contact', 'What should I include in an overseas jobs enquiry?', 'Share your job role, experience and preferred European country.', 1, 6);
@@ -564,9 +564,9 @@ SELECT * FROM (
 ) t WHERE NOT EXISTS (SELECT 1 FROM realestate_form_options);
 
 -- About page extra sections (from JS_Universal_About_Page_SEO_Content.docx)
-INSERT INTO about_sections (section_key, data) VALUES ('overview', '{"visible": true, "heading": "One Group, Three Areas of Focus", "paragraphs": ["JS Universal Group of Companies LLC brings together three distinct areas of work: international career mobility, property advisory through Renita Realtors, and community service through its charitable trust. Each division focuses on its own area while operating under the JS Universal Group identity.", "With operations between Dubai and India, we aim to make it easier for individuals and businesses to connect with the right team for their requirements."], "profile_title": "Company profile", "rows": [{"label": "Company name", "value": "JS Universal Group of Companies LLC", "visible": true}, {"label": "Offices", "value": "Dubai (UAE) and India", "visible": true}, {"label": "Regions served", "value": "Europe, UAE and India", "visible": true}, {"label": "Business areas", "value": "International career mobility, property advisory through Renita Realtors, and charitable initiatives", "visible": true}, {"label": "Brand line", "value": "Universal Innovation for Your Future", "visible": true}]}') ON DUPLICATE KEY UPDATE section_key = section_key;
+INSERT INTO about_sections (section_key, data) VALUES ('overview', '{"visible": true, "heading": "One Group, Three Areas of Focus", "paragraphs": ["JS Universal Group of Companies LLC brings together three distinct areas of work: international career mobility, property advisory through Renita Realtors, and community service through its charitable trust. Each division focuses on its own area while operating under the JS Universal Groups identity.", "With operations between Dubai and India, we aim to make it easier for individuals and businesses to connect with the right team for their requirements."], "profile_title": "Company profile", "rows": [{"label": "Company name", "value": "JS Universal Group of Companies LLC", "visible": true}, {"label": "Offices", "value": "Dubai (UAE) and India", "visible": true}, {"label": "Regions served", "value": "Europe, UAE and India", "visible": true}, {"label": "Business areas", "value": "International career mobility, property advisory through Renita Realtors, and charitable initiatives", "visible": true}, {"label": "Brand line", "value": "Universal Innovation for Your Future", "visible": true}]}') ON DUPLICATE KEY UPDATE section_key = section_key;
 INSERT INTO about_sections (section_key, data) VALUES ('stand', '{"visible": true, "heading": "Trust, Experience and Professional Support", "tiles": [{"icon": "handshake", "title": "Trust", "description": "We believe in clear communication, transparent information and setting realistic expectations.", "visible": true}, {"icon": "briefcase", "title": "Experience", "description": "Our divisions focus on their respective fields, helping enquiries reach the right team.", "visible": true}, {"icon": "users", "title": "Professional Support", "description": "We provide accessible communication through our Dubai and India operations desks.", "visible": true}]}') ON DUPLICATE KEY UPDATE section_key = section_key;
-INSERT INTO about_sections (section_key, data) VALUES ('trust', '{"visible": true, "heading": "Our Charitable Trust and Community Development", "paragraph": "Community service is an important part of the JS Universal Group''s work. Through the JS Universal Group Charitable Trust, we aim to support community development and contribute to initiatives that improve the well-being of people and communities.", "activities_heading": "Our Charitable Activities", "activities": [], "btn_label": "", "btn_page": "charitable_trust", "image": "", "image_alt": ""}') ON DUPLICATE KEY UPDATE section_key = section_key;
+INSERT INTO about_sections (section_key, data) VALUES ('trust', '{"visible": true, "heading": "Our Charitable Trust and Community Development", "paragraph": "Community service is an important part of the JS Universal Groups''s work. Through the JS Universal Groups Charitable Trust, we aim to support community development and contribute to initiatives that improve the well-being of people and communities.", "activities_heading": "Our Charitable Activities", "activities": [], "btn_label": "", "btn_page": "charitable_trust", "image": "", "image_alt": ""}') ON DUPLICATE KEY UPDATE section_key = section_key;
 INSERT INTO about_sections (section_key, data) VALUES ('connect', '{"visible": true, "heading": "Let''s Connect You With the Right Team", "paragraph": "Whether you''re exploring career opportunities abroad, seeking property advice or learning about our charitable initiatives, our Dubai and India teams are here to guide your enquiry.", "dubai_enabled": true, "dubai_label": "WhatsApp Dubai", "india_enabled": true, "india_label": "WhatsApp India", "contact_enabled": true, "contact_label": "Contact Us"}') ON DUPLICATE KEY UPDATE section_key = section_key;
 INSERT INTO about_sections (section_key, data) VALUES ('desks', '{"heading": "Connected Across Dubai and India"}') ON DUPLICATE KEY UPDATE section_key = section_key;
 UPDATE about_eco_cards SET btn_label = 'Explore Overseas Jobs', btn_page_key = 'overseas_jobs' WHERE title = 'Overseas Career Support';

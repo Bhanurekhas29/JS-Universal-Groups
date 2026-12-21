@@ -13,7 +13,7 @@ UPDATE hero_slides SET alt = 'Prague skyline with Charles Bridge and the Vltava 
 -- Three divisions
 UPDATE divisions_settings SET
   heading   = 'Three Core Services. One Trusted Group.',
-  paragraph = 'From overseas career opportunities to property advisory and charitable initiatives, JS Universal Group brings its services together under one organisation.'
+  paragraph = 'From overseas career opportunities to property advisory and charitable initiatives, JS Universal Groups brings its services together under one organisation.'
 WHERE id = 1;
 UPDATE division_cards SET
   alt = 'Warehouse team and a forklift loading trucks at a European logistics hub',
@@ -29,7 +29,7 @@ UPDATE division_cards SET
 WHERE btn_page_key = 'charitable_trust';
 UPDATE division_cards SET
   alt = 'Aerial view of modern villas along palm-lined streets in a residential community',
-  label = 'Renita Realtors · A Venture of JS Universal Group'
+  label = 'Renita Realtors · A Venture of JS Universal Groups'
 WHERE btn_page_key = 'real_estate';
 
 -- Target European destinations
@@ -67,5 +67,5 @@ UPDATE footer_items SET label = 'Real Estate (Renita Realtors)' WHERE kind = 'qu
 
 -- SEO (Admin > Access Control > SEO Settings)
 INSERT INTO seo_settings (page_key, meta_title, meta_description) VALUES
- ('home', 'Overseas Jobs in Europe & Real Estate | JS Universal Group', 'Discover overseas job consultancy for Europe, real estate advisory through Renita Realtors, and charitable initiatives by JS Universal Group. Contact our team.')
+ ('home', 'Overseas Jobs in Europe & Real Estate | JS Universal Groups', 'Discover overseas job consultancy for Europe, real estate advisory through Renita Realtors, and charitable initiatives by JS Universal Groups. Contact our team.')
 ON DUPLICATE KEY UPDATE meta_title = VALUES(meta_title), meta_description = VALUES(meta_description);
