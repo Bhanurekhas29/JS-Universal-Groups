@@ -19,10 +19,11 @@ import OverseasSettings from './pages/overseas/OverseasSettings.jsx';
 import RealEstateSettings from './pages/realestate/RealEstateSettings.jsx';
 import AboutSettings from './pages/about/AboutSettings.jsx';
 import ContactSettings from './pages/contact/ContactSettings.jsx';
+import FloatingIcons from './pages/floating/FloatingIcons.jsx';
 import { menuItems } from './config/menu.js';
 
 // Pages that already have real content. Everything else shows the placeholder (title only).
-const pageComponents = { dashboard: Dashboard, enquiries: Enquiries, header: HeaderSettings, footer: FooterSettings, home: HomeSettings, overseas_jobs: OverseasSettings, real_estate: RealEstateSettings, about: AboutSettings, contact: ContactSettings, users: Users, brand: BrandCredit, seo: SeoSettings, email: EmailSettings };
+const pageComponents = { dashboard: Dashboard, enquiries: Enquiries, header: HeaderSettings, footer: FooterSettings, home: HomeSettings, overseas_jobs: OverseasSettings, real_estate: RealEstateSettings, about: AboutSettings, contact: ContactSettings, floating_icons: FloatingIcons, users: Users, brand: BrandCredit, seo: SeoSettings, email: EmailSettings };
 
 // Admin route group: /admin/login (open); every menu page is generated from config/menu.js
 const adminRoutes = (

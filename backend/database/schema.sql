@@ -594,3 +594,16 @@ CREATE TABLE IF NOT EXISTS contact_divisions (
     sort_order SMALLINT     NOT NULL DEFAULT 0,
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Floating icons on the public website (WhatsApp / Call / Email). Numbers and email come from the Header settings.
+CREATE TABLE IF NOT EXISTS floating_icons (
+    id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    icon_type  ENUM('whatsapp','call','email') NOT NULL,
+    label      VARCHAR(40)  NOT NULL,
+    desk       ENUM('dubai','india') NOT NULL DEFAULT 'dubai',
+    message    VARCHAR(300) NULL,
+    visible    TINYINT(1)   NOT NULL DEFAULT 1,
+    sort_order SMALLINT     NOT NULL DEFAULT 0,
+    PRIMARY KEY (id),
+    KEY idx_floating_order (sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

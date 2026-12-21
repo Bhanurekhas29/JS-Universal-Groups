@@ -5,6 +5,7 @@ import { FooterProvider } from '../context/FooterContext.jsx';
 import PublicHeader from '../components/header/PublicHeader.jsx';
 import PublicFooter from '../components/footer/PublicFooter.jsx';
 import LoadingScreen from '../components/ui/LoadingScreen.jsx';
+import FloatingIcons from '../components/floating/FloatingIcons.jsx';
 import ScrollManager from '../components/ui/ScrollManager.jsx';
 
 // Wraps every public page: sticky header on top, the page, then the footer (pushed to the bottom on short pages).
@@ -21,6 +22,7 @@ export default function PublicLayout() {
               <Outlet />
             </div>
             <PublicFooter />
+            <FloatingIcons />
           </div>
         </FooterProvider>
       </HeaderProvider>

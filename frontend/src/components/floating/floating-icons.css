@@ -1,0 +1,24 @@
+/* Floating contact icons: fixed bottom right, stacked, soft pulse ring, lift on hover. */
+.fi { position: fixed; right: 16px; bottom: 16px; z-index: 900; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; touch-action: none; }
+.fi.is-dragging { opacity: 0.9; }
+.fi-btn { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; box-shadow: 0 6px 16px rgba(7, 24, 48, 0.28); transition: transform var(--transition, 0.2s), box-shadow var(--transition, 0.2s); -webkit-tap-highlight-color: transparent; }
+.fi-btn--whatsapp { background: #25d366; }
+.fi-btn--call { background: #1a73e8; }
+.fi-btn--email { background: #e94235; }
+.fi-btn:hover, .fi-btn:focus-visible { transform: translateY(-3px) scale(1.06); box-shadow: 0 10px 22px rgba(7, 24, 48, 0.36); }
+.fi-btn:focus-visible { outline: 3px solid var(--color-accent, #C99A2E); outline-offset: 3px; }
+
+.fi-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid currentColor; opacity: 0; pointer-events: none; animation: fi-pulse 2.8s ease-out infinite; }
+.fi li:nth-child(2) .fi-ring { animation-delay: 0.45s; }
+.fi li:nth-child(3) .fi-ring { animation-delay: 0.9s; }
+.fi-btn--whatsapp .fi-ring { border-color: #25d366; }
+.fi-btn--call .fi-ring { border-color: #1a73e8; }
+.fi-btn--email .fi-ring { border-color: #e94235; }
+@keyframes fi-pulse { 0% { transform: scale(1); opacity: 0.7; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+
+/* Name tooltip (computers only) */
+.fi-tip { position: absolute; right: calc(100% + 10px); top: 50%; transform: translate(6px, -50%); padding: 0.35rem 0.7rem; border-radius: 6px; background: var(--color-primary, #071830); color: #fff; font-size: 0.8rem; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--transition, 0.2s), transform var(--transition, 0.2s); }
+@media (hover: hover) and (pointer: fine) { .fi-btn:hover .fi-tip, .fi-btn:focus-visible .fi-tip { opacity: 1; transform: translate(0, -50%); } }
+
+@media (max-width: 600px) { .fi { right: 12px; bottom: 12px; gap: 10px; } .fi-btn { width: 48px; height: 48px; } }
+@media (prefers-reduced-motion: reduce) { .fi-ring { animation: none; } .fi-btn, .fi-tip { transition: none; } .fi-btn:hover, .fi-btn:focus-visible { transform: none; } }

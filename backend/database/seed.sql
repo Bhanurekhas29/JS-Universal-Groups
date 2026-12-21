@@ -262,3 +262,10 @@ UPDATE contact_inquiry_settings SET bg_image = 'media/contact/inquiry-background
 
 UPDATE brand_settings SET admin_logo = 'media/brand/logo.png', header_logo = 'media/brand/logo.png', footer_logo = 'media/brand/logo.png';
 UPDATE brand_settings SET favicon = 'media/brand/favicon.png' WHERE favicon IS NULL;
+
+-- Floating icons (edited in Admin > Pages > Floating Icons)
+DELETE FROM floating_icons;
+INSERT INTO floating_icons (icon_type, label, desk, message, visible, sort_order) VALUES
+ ('whatsapp', 'Chat on WhatsApp', 'dubai', NULL, 1, 1),
+ ('call', 'Call us', 'dubai', NULL, 1, 2),
+ ('email', 'Email us', 'dubai', NULL, 1, 3);

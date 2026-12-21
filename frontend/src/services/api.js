@@ -42,6 +42,7 @@ export const api = {
   publicBrand: () => request('/public/brand.php'),
   publicHeader: () => request('/public/header.php'),
   publicFooter: () => request('/public/footer.php'),
+  publicFloatingIcons: () => request('/public/floating-icons.php'),
 
   // Enquiries
   enquiries: (params) => request(`/enquiries/list.php?${new URLSearchParams(params)}`),
@@ -119,6 +120,10 @@ export const api = {
   dashboard: () => request('/dashboard/summary.php'),
   footer: () => request('/footer/get.php'),
   saveFooter: (payload) => post('/footer/save.php', payload),
+
+  // Floating icons
+  floatingIcons: () => request('/floating/get.php'),
+  saveFloatingIcons: (payload) => post('/floating/save.php', payload),
 
   // Users (Super Admin)
   users: (params) => request(`/users/list.php?${new URLSearchParams(params)}`),
