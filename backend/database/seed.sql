@@ -269,3 +269,10 @@ INSERT INTO floating_icons (icon_type, label, desk, message, visible, sort_order
  ('whatsapp', 'Chat on WhatsApp', 'dubai', NULL, 1, 1),
  ('call', 'Call us', 'dubai', NULL, 0, 2),
  ('email', 'Email us', 'dubai', NULL, 1, 3);
+
+-- Legal pages (edited in Admin > Pages > Legal Pages). Placeholder text until the client sends the real wording.
+INSERT INTO legal_pages (slug, title, updated_on, body, visible, sort_order) VALUES
+ ('privacy-policy', 'Privacy Policy', NULL, 'This page will be updated soon.', 1, 1),
+ ('terms-of-service', 'Terms of Service', NULL, 'This page will be updated soon.', 1, 2),
+ ('disclaimer', 'Disclaimer', NULL, 'This page will be updated soon.', 1, 3)
+ON DUPLICATE KEY UPDATE slug = slug;

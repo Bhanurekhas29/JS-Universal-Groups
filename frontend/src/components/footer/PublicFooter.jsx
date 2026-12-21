@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, Clock, MessageSquareText } from 'lucide-react';
+import { useLegal, LEGAL_PATHS } from '../../context/LegalContext.jsx';
 import { useBrand } from '../../context/BrandContext.jsx';
 import { useFooterData } from '../../context/FooterContext.jsx';
 import Reveal from '../ui/Reveal.jsx';
@@ -8,6 +9,9 @@ import { SOCIAL_ICONS } from './SocialIcons.jsx';
 import './footer.css';
 
 function FooterLink({ link }) {
+  const { open } = useLegal();
+  const slug = !link.external && LEGAL_PATHS[link.href];
+  if (slug) return <a className="pf-link" href={link.href} onClick={(e) => { e.preventDefault(); open(slug); }}>{link.label}</a>;
   return link.external ? (
     <a className="pf-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
   ) : (
@@ -18,9 +22,11 @@ function FooterLink({ link }) {
 export default function PublicFooter() {
   const brand = useBrand();
   const { data } = useFooterData();
+  const { isHidden } = useLegal();
   if (!data) return <footer className="pf" aria-hidden="true" />;
 
-  const { badges = [], social = [], quick, destinations, offices, legal = [] } = data;
+  const { badges = [], social = [], quick, destinations, offices } = data;
+  const legal = (data.legal || []).filter((l) => l.external || !isHidden(l.href)); // legal pages switched off in admin
   const copyright = (data.copyright || '').replace(/\{year\}/gi, String(new Date().getFullYear()));
   const hasOffices = offices && (offices.items.length > 0 || offices.email || offices.hours);
 

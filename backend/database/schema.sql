@@ -607,3 +607,14 @@ CREATE TABLE IF NOT EXISTS floating_icons (
     PRIMARY KEY (id),
     KEY idx_floating_order (sort_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Legal pages shown as popups from the footer (Privacy Policy, Terms of Service, Disclaimer)
+CREATE TABLE IF NOT EXISTS legal_pages (
+    slug       VARCHAR(40)  NOT NULL,
+    title      VARCHAR(100) NOT NULL,
+    updated_on DATE         NULL,
+    body       MEDIUMTEXT   NULL,
+    visible    TINYINT(1)   NOT NULL DEFAULT 1,
+    sort_order SMALLINT     NOT NULL DEFAULT 0,
+    PRIMARY KEY (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

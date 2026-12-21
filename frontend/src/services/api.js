@@ -42,6 +42,7 @@ export const api = {
   publicBrand: () => request('/public/brand.php'),
   publicHeader: () => request('/public/header.php'),
   publicFooter: () => request('/public/footer.php'),
+  publicLegalPages: () => request('/public/legal-pages.php'),
   publicFloatingIcons: () => request('/public/floating-icons.php'),
 
   // Enquiries
@@ -120,6 +121,10 @@ export const api = {
   dashboard: () => request('/dashboard/summary.php'),
   footer: () => request('/footer/get.php'),
   saveFooter: (payload) => post('/footer/save.php', payload),
+
+  // Legal pages
+  legalPages: () => request('/legal/get.php'),
+  saveLegalPages: (payload) => post('/legal/save.php', payload),
 
   // Floating icons
   floatingIcons: () => request('/floating/get.php'),
