@@ -1,5 +1,7 @@
 import OverseasHero from '../components/overseas/OverseasHero.jsx';
 import JobOpportunities from '../components/opportunities/JobOpportunities.jsx';
+import WhoCanApply from '../components/overseas-extra/WhoCanApply.jsx';
+import WorkPermitSupport from '../components/overseas-extra/WorkPermitSupport.jsx';
 import SupportProcess from '../components/support/SupportProcess.jsx';
 import FaqSection from '../components/faq/FaqSection.jsx';
 
@@ -9,7 +11,9 @@ export default function OverseasJobs() {
     <>
       <OverseasHero />
       <JobOpportunities />
+      <WhoCanApply />
       <SupportProcess />
+      <WorkPermitSupport />
       <FaqSection page="overseas_jobs" />
     </>
   );

@@ -641,3 +641,44 @@ CREATE TABLE IF NOT EXISTS faq_items (
     PRIMARY KEY (id),
     KEY idx_faq_page (page_key, sort_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Overseas Jobs page: "Who Can Apply" and "European Work Permit Support" sections.
+CREATE TABLE IF NOT EXISTS eligibility_settings (
+    id       TINYINT UNSIGNED NOT NULL,
+    visible  TINYINT(1)   NOT NULL DEFAULT 1,
+    heading  VARCHAR(200) NOT NULL,
+    subtitle VARCHAR(400) NOT NULL DEFAULT '',
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS eligibility_cards (
+    id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    icon        VARCHAR(30)  NOT NULL DEFAULT 'briefcase',
+    title       VARCHAR(100) NOT NULL,
+    description VARCHAR(300) NOT NULL DEFAULT '',
+    visible     TINYINT(1)   NOT NULL DEFAULT 1,
+    sort_order  SMALLINT     NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS permit_settings (
+    id          TINYINT UNSIGNED NOT NULL,
+    visible     TINYINT(1)   NOT NULL DEFAULT 1,
+    heading     VARCHAR(200) NOT NULL,
+    intro       VARCHAR(800) NOT NULL DEFAULT '',
+    help_title  VARCHAR(100) NOT NULL DEFAULT '',
+    decide_title VARCHAR(100) NOT NULL DEFAULT '',
+    footnote    VARCHAR(300) NOT NULL DEFAULT '',
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS permit_points (
+    id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    side       ENUM('help','decide') NOT NULL,
+    text       VARCHAR(200) NOT NULL,
+    visible    TINYINT(1)   NOT NULL DEFAULT 1,
+    sort_order SMALLINT     NOT NULL DEFAULT 0,
+    PRIMARY KEY (id),
+    KEY idx_permit_side (side, sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

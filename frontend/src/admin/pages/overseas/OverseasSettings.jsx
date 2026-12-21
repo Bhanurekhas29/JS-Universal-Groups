@@ -3,10 +3,12 @@ import { PageHeader } from '../../components/ui/Field.jsx';
 import OverseasHeroTab from './OverseasHeroTab.jsx';
 import JobOpportunitiesTab from './JobOpportunitiesTab.jsx';
 import SupportProcessTab from './SupportProcessTab.jsx';
+import EligibilityTab from './EligibilityTab.jsx';
+import PermitTab from './PermitTab.jsx';
 import ImportantNoticeTab from './ImportantNoticeTab.jsx';
 
 // Admin > Pages > Overseas Jobs. Each section of the page is a tab on the left (more are added with each section).
-const TABS = [{ key: 'hero', label: 'Hero' }, { key: 'opps', label: 'Job Opportunities' }, { key: 'support', label: 'Support Process' }, { key: 'notice', label: 'Important Notice' }];
+const TABS = [{ key: 'hero', label: 'Hero' }, { key: 'opps', label: 'Job Opportunities' }, { key: 'eligibility', label: 'Who Can Apply' }, { key: 'support', label: 'Support Process' }, { key: 'notice', label: 'Important Notice' }, { key: 'permit', label: 'Work Permit Support' }];
 
 export default function OverseasSettings() {
   const [tab, setTab] = useState('hero');
@@ -27,11 +29,17 @@ export default function OverseasSettings() {
         <div id="oj-panel-opps" role="tabpanel" aria-labelledby="oj-tab-opps" hidden={tab !== 'opps'} className="hm-panel">
           <JobOpportunitiesTab />
         </div>
+        <div id="oj-panel-eligibility" role="tabpanel" aria-labelledby="oj-tab-eligibility" hidden={tab !== 'eligibility'} className="hm-panel">
+          <EligibilityTab />
+        </div>
         <div id="oj-panel-support" role="tabpanel" aria-labelledby="oj-tab-support" hidden={tab !== 'support'} className="hm-panel">
           <SupportProcessTab />
         </div>
         <div id="oj-panel-notice" role="tabpanel" aria-labelledby="oj-tab-notice" hidden={tab !== 'notice'} className="hm-panel">
           <ImportantNoticeTab />
+        </div>
+        <div id="oj-panel-permit" role="tabpanel" aria-labelledby="oj-tab-permit" hidden={tab !== 'permit'} className="hm-panel">
+          <PermitTab />
         </div>
       </div>
     </section>

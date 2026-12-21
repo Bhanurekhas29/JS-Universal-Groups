@@ -116,6 +116,12 @@ export const api = {
   publicJobOpps: () => request('/public/job-opportunities.php'),
   supportSteps: () => request('/overseas/support-get.php'),
   saveSupportSteps: (formData) => request('/overseas/support-save.php', { method: 'POST', body: formData }),
+  eligibility: () => request('/overseas/eligibility-get.php'),
+  saveEligibility: (payload) => post('/overseas/eligibility-save.php', payload),
+  permit: () => request('/overseas/permit-get.php'),
+  savePermit: (payload) => post('/overseas/permit-save.php', payload),
+  publicEligibility: () => request('/public/eligibility.php'),
+  publicPermit: () => request('/public/permit.php'),
   publicSupportSteps: () => request('/public/support-steps.php'),
   publicTargetDestinations: () => request('/public/target-destinations.php'),
 
