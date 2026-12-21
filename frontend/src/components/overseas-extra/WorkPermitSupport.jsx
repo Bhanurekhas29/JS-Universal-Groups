@@ -19,21 +19,18 @@ export default function WorkPermitSupport() {
           {data.intro && <p className="oe-sub">{data.intro}</p>}
         </Reveal>
         {lists.length > 0 && (
-          <div className="oe-lists">
-            {lists.map((l, n) => {
-              const offset = lists.slice(0, n).reduce((sum, x) => sum + x.items.length, 0);
-              return (
-              <Reveal key={l.key} variant={l.variant} delay={n * 110} className={`oe-list oe-list--navy ${l.cls}`}>
+          <Reveal className="oe-lists oe-lists--seq">
+            {lists.map((l, n) => (
+              <div key={l.key} className={`oe-list oe-list--navy ${l.cls}`} style={{ '--c': n }}>
                 {l.title && <h3 className="oe-list-title">{l.title}</h3>}
                 <ul>
                   {l.items.map((t, i) => (
-                    <li key={i} style={{ '--i': offset + i }}><span className="oe-tick"><l.Icon size={16} aria-hidden="true" /></span><span>{t}</span></li>
+                    <li key={i} style={{ '--i': i }}><span className="oe-tick"><l.Icon size={16} aria-hidden="true" /></span><span>{t}</span></li>
                   ))}
                 </ul>
-              </Reveal>
-              );
-            })}
-          </div>
+              </div>
+            ))}
+          </Reveal>
         )}
         {data.footnote && <Reveal className="oe-foot" delay={150}><p>{data.footnote}</p></Reveal>}
       </div>
