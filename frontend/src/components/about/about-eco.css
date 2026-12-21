@@ -25,9 +25,11 @@
   .ae-card:hover .ae-icon { transform: none; }
 }
 
-.ae-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-top: 1.2rem; padding: 0 1.2rem; font-weight: 700; color: var(--color-primary); text-decoration: none; background: var(--color-background); border: 1px solid var(--color-border); border-radius: 999px; transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition); }
+.ae-card { display: flex; flex-direction: column; }
+.ae-card .ae-desc { margin-bottom: 1.4rem; }
+.ae-btn { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 48px; margin-top: auto; padding: 0 1.1rem; font-weight: 700; color: var(--color-primary); text-decoration: none; background: var(--color-accent); border-radius: 10px; transition: box-shadow var(--transition), transform var(--transition), background var(--transition); }
 .ae-btn svg { transition: transform var(--transition); }
-.ae-btn:hover { border-color: var(--color-accent); box-shadow: 0 8px 20px rgba(7, 24, 48, 0.12); transform: translateY(-2px); }
+.ae-btn:hover { background: #d8a93a; box-shadow: 0 10px 22px rgba(201, 154, 46, 0.4); transform: translateY(-2px); }
 .ae-btn:hover svg { transform: translateX(4px); }
 .ae-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .ae-btn, .ae-btn svg { transition: none !important; } .ae-btn:hover svg { transform: none; } }

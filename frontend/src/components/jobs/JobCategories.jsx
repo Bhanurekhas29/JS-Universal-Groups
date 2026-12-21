@@ -43,15 +43,15 @@ export default function JobCategories() {
         </Reveal>
 
         {total > 0 && (
-          <ul className="jc-grid">
+          <Reveal as="ul" className="jc-grid seq">
             {data.cards.slice(0, visibleCount).map((c, i) => (
-              <Reveal as="li" key={i} delay={(i % 4) * 90 + (i < step ? Math.floor(i / 4) * 60 : 0)} variant="flip" className="jc-card">
+              <li key={i} className="jc-card" style={{ '--i': i % 4 }}>
                 <span className="jc-icon"><JobIcon name={c.icon} size={28} /></span>
                 <h3 className="jc-name">{c.title}</h3>
                 {c.description && <p className="jc-desc">{c.description}</p>}
-              </Reveal>
+              </li>
             ))}
-          </ul>
+          </Reveal>
         )}
         {total > step && (
           <div className="jc-more">

@@ -15,8 +15,8 @@
 
 .jc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1rem; }
 .jc-card { padding: 1.5rem 1.5rem 1.6rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; }
-.jc-card.reveal.is-in { transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; transition-delay: 0ms !important; }
-.jc-card.reveal.is-in:hover { transform: translateY(-6px); border-color: var(--color-accent); box-shadow: 0 16px 34px rgba(7, 24, 48, 0.16); }
+.jc-card { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.jc-card:hover { transform: translateY(-6px); border-color: var(--color-accent); box-shadow: 0 16px 34px rgba(7, 24, 48, 0.16); }
 .jc-icon { display: inline-flex; margin-bottom: 0.9rem; color: var(--color-accent); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .jc-card:hover .jc-icon { transform: scale(1.18) rotate(-6deg); }
 .jc-name { margin: 0 0 0.6rem; font-family: var(--font-main); font-size: 1.2rem; font-weight: 600; color: var(--color-text); }

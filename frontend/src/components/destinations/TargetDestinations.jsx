@@ -41,14 +41,14 @@ export default function TargetDestinations() {
         </Reveal>
 
         {data.cards.length > 0 && (
-          <ul className="td-grid">
+          <Reveal as="ul" className="td-grid seq">
             {data.cards.slice(0, visibleCount).map((c, i) => (
-              <Reveal as="li" key={i} delay={(i % 4) * 90 + (i < step ? Math.floor(i / 4) * 60 : 0)} variant="zoom" className="td-card">
+              <li key={i} className="td-card" style={{ '--i': i % 4 }}>
                 <h3 className="td-country">{c.country}</h3>
                 {c.roles && <p className="td-roles">{c.roles}</p>}
-              </Reveal>
+              </li>
             ))}
-          </ul>
+          </Reveal>
         )}
         {hasMore && (
           <div className="td-more">

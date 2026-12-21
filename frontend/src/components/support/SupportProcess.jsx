@@ -34,15 +34,15 @@ export default function SupportProcess() {
         </Reveal>
 
         {data.steps.length > 0 && (
-          <ul className="sp-grid">
+          <Reveal as="ul" className="sp-grid seq">
             {data.steps.slice(0, visibleCount).map((c, i) => (
-              <Reveal as="li" key={`${i}-${c.title}`} delay={(i % 4) * 90} className="sp-card">
+              <li key={`${i}-${c.title}`} className="sp-card" style={{ '--i': i % 4 }}>
                 <span className="sp-icon"><JobIcon name={c.icon} size={24} /></span>
                 <h3 className="sp-name">{c.title}</h3>
                 {c.description && <p className="sp-desc">{c.description}</p>}
-              </Reveal>
+              </li>
             ))}
-          </ul>
+          </Reveal>
         )}
 
         {data.steps.length > step && (

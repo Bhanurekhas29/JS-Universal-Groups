@@ -56,9 +56,9 @@ export default function JobOpportunities() {
         )}
 
         {matching.length > 0 ? (
-          <ul className="jo-grid" key={filter}>
+          <Reveal as="ul" className="jo-grid seq" key={filter}>
             {matching.slice(0, visibleCount).map((c, i) => (
-              <Reveal as="li" key={`${filter}-${i}-${c.title}`} delay={(i % 4) * 80} className="jo-card">
+              <li key={`${filter}-${i}-${c.title}`} className="jo-card" style={{ '--i': i % 4 }}>
                 <div className="jo-card-top">
                   <span className="jo-icon"><JobIcon name={c.icon} size={28} /></span>
                   {c.tag && <span className="jo-tag">{c.tag}</span>}
@@ -69,9 +69,9 @@ export default function JobOpportunities() {
                 {c.btn_label && (
                   <div className="jo-foot"><Link className="jo-btn" to={`/contact?job=${encodeURIComponent(c.title)}`}>{c.btn_label}</Link></div>
                 )}
-              </Reveal>
+              </li>
             ))}
-          </ul>
+          </Reveal>
         ) : (
           <p className="jo-empty">{data.empty_text}</p>
         )}
