@@ -64,23 +64,23 @@ export default function LegalPopup({ page, onClose }) {
   }, [onClose]);
 
   return (
-    <div className="lg-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="lg-box" ref={box} role="dialog" aria-modal="true" aria-labelledby="lg-title">
-        <div className="lg-head">
+    <div className="lp-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="lp-box" ref={box} role="dialog" aria-modal="true" aria-labelledby="lp-title">
+        <div className="lp-head">
           <div>
-            <h2 id="lg-title" className="lg-title">{page.title}</h2>
-            {page.updated_on && <p className="lg-date">Last updated: {fmtDate(page.updated_on)}</p>}
+            <h2 id="lp-title" className="lp-title">{page.title}</h2>
+            {page.updated_on && <p className="lp-date">Last updated: {fmtDate(page.updated_on)}</p>}
           </div>
-          <button type="button" className="lg-x" ref={closeBtn} onClick={onClose} aria-label="Close"><X size={20} aria-hidden="true" /></button>
+          <button type="button" className="lp-x" ref={closeBtn} onClick={onClose} aria-label="Close"><X size={20} aria-hidden="true" /></button>
         </div>
-        <div className="lg-body" tabIndex={0}>
+        <div className="lp-body" tabIndex={0}>
           {blocks.length === 0 && <p>This page will be updated soon.</p>}
           {blocks.map((b, i) => (b.t === 'h' ? <h3 key={i}>{b.v}</h3>
             : b.t === 'ul' ? <ul key={i}>{b.v.map((x, k) => <li key={k}>{x}</li>)}</ul>
               : <p key={i}>{b.v}</p>))}
         </div>
-        <div className="lg-foot">
-          <button type="button" className="lg-close" onClick={onClose}>Close</button>
+        <div className="lp-foot">
+          <button type="button" className="lp-close" onClick={onClose}>Close</button>
         </div>
       </div>
     </div>
