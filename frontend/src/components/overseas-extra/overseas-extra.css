@@ -50,10 +50,17 @@
 .oe-card--navy .oe-icon { color: var(--color-primary); background: var(--color-accent); }
 .oe-card--navy .oe-name { color: #fff; }
 .oe-card--navy .oe-desc { color: rgba(255, 255, 255, 0.82); }
-.oe-card--navy.reveal.is-in:hover { border-bottom-color: var(--color-accent); }
+/* cards appear one after another once the grid scrolls into view */
+.oe-grid--seq.reveal, .oe-grid--seq.reveal.is-in { opacity: 1; transform: none; }
+.oe-grid--seq .oe-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.oe-grid--seq .oe-card:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(7, 24, 48, 0.22); border-bottom-color: var(--color-accent); }
+.oe-grid--seq:not(.is-in) .oe-card { opacity: 0; }
+.oe-grid--seq.is-in .oe-card { animation: oe-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i) * 0.35s); }
+@keyframes oe-rise { from { opacity: 0; transform: translateY(40px) scale(0.94); } }
 
 @media (prefers-reduced-motion: reduce) {
   .oe-list--navy li, .oe-list--navy .oe-tick { opacity: 1; transform: none; animation: none !important; }
   .oe-card, .oe-icon, .oe-list, .oe-tick { transition: none !important; }
+  .oe-grid--seq .oe-card { opacity: 1 !important; animation: none !important; }
   .oe-card:hover .oe-icon, .oe-list li:hover .oe-tick { transform: none; }
 }

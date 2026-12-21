@@ -14,15 +14,15 @@ export default function WhoCanApply() {
           <h2 id="wca-title" className="oe-ribbon">{data.heading}</h2>
           {data.subtitle && <p className="oe-sub">{data.subtitle}</p>}
         </Reveal>
-        <ul className="oe-grid">
+        <Reveal as="ul" className="oe-grid oe-grid--seq">
           {data.cards.map((c, i) => (
-            <Reveal as="li" key={`${i}-${c.title}`} delay={i * 130} variant="flip" className="oe-card oe-card--navy">
+            <li key={`${i}-${c.title}`} className="oe-card oe-card--navy" style={{ '--i': i }}>
               <span className="oe-icon"><JobIcon name={c.icon} size={26} /></span>
               <h3 className="oe-name">{c.title}</h3>
               {c.description && <p className="oe-desc">{c.description}</p>}
-            </Reveal>
+            </li>
           ))}
-        </ul>
+        </Reveal>
       </div>
     </section>
   );

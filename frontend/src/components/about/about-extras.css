@@ -4,7 +4,7 @@
 .ax-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 3rem 1rem 3.2rem; }
 .ax-center { display: flex; justify-content: center; margin-bottom: 2rem; }
 .ax-title { margin: 0 0 1rem; font-size: clamp(1.55rem, 5vw, 2.25rem); font-weight: 600; color: var(--color-text); text-wrap: balance; }
-.ax-ribbon { margin: 0; padding: 0.8rem 1.6rem; max-width: 100%; text-align: center; font-size: clamp(1.25rem, 4.2vw, 1.8rem); font-weight: 600; color: #fff; background: var(--color-primary); border-radius: 10px; border-bottom: 4px solid var(--color-accent); text-wrap: balance; }
+.ax-ribbon { margin: 0; max-width: 100%; text-align: center; font-size: clamp(1.4rem, 4.6vw, 2.1rem); font-weight: 600; color: var(--color-primary); text-wrap: balance; }
 .ax-para { margin: 0 0 1rem; line-height: 1.75; color: var(--color-text); }
 
 .ax-ov { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
