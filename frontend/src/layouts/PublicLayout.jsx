@@ -7,6 +7,7 @@ import PublicFooter from '../components/footer/PublicFooter.jsx';
 import LoadingScreen from '../components/ui/LoadingScreen.jsx';
 import FloatingIcons from '../components/floating/FloatingIcons.jsx';
 import { LegalProvider } from '../context/LegalContext.jsx';
+import SeoManager from '../components/ui/SeoManager.jsx';
 import ScrollManager from '../components/ui/ScrollManager.jsx';
 
 // Wraps every public page: sticky header on top, the page, then the footer (pushed to the bottom on short pages).
@@ -16,6 +17,7 @@ export default function PublicLayout() {
       <LegalProvider>
       <LoadingScreen />
       <ScrollManager />
+      <SeoManager />
       <HeaderProvider>
         <FooterProvider>
           <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>

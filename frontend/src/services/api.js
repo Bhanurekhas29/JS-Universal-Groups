@@ -42,6 +42,7 @@ export const api = {
   publicBrand: () => request('/public/brand.php'),
   publicHeader: () => request('/public/header.php'),
   publicFooter: () => request('/public/footer.php'),
+  publicSeo: () => request('/public/seo.php'),
   publicLegalPages: () => request('/public/legal-pages.php'),
   publicFloatingIcons: () => request('/public/floating-icons.php'),
 
