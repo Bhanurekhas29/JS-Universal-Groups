@@ -23,6 +23,8 @@ export default function FloatingIcons() {
   const [items, setItems] = useState(() => readJson(CACHE_KEY) || []);
   const [pos, setPos] = useState(() => readJson(POS_KEY)); // { x, y } of the top-left corner, or null = default corner
   const [drag, setDrag] = useState(false);
+  const [open, setOpen] = useState(-1); // which icon's menu is open
+  const [copied, setCopied] = useState(false);
   const box = useRef(null);
   const st = useRef(null);
 
@@ -43,6 +45,24 @@ export default function FloatingIcons() {
     addEventListener('resize', fit);
     return () => removeEventListener('resize', fit);
   }, [items.length]);
+
+  // Close the menu on outside tap or Escape
+  useEffect(() => {
+    if (open < 0) return undefined;
+    const out = (e) => { if (!box.current?.contains(e.target)) setOpen(-1); };
+    const esc = (e) => { if (e.key === 'Escape') setOpen(-1); };
+    document.addEventListener('pointerdown', out);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', out); document.removeEventListener('keydown', esc); };
+  }, [open]);
+
+  const copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); } catch {
+      const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+    }
+    setCopied(true);
+    setTimeout(() => { setCopied(false); setOpen(-1); }, 1200);
+  };
 
   if (!items.length) return null;
 
@@ -83,15 +103,25 @@ export default function FloatingIcons() {
     >
       {items.map((it, i) => {
         const Icon = ICONS[it.type] || Mail;
-        const ext = it.href.startsWith('http');
+        const inner = (<><span className="fi-ring" aria-hidden="true" /><Icon size={26} aria-hidden="true" /><span className="fi-tip" aria-hidden="true">{it.label}</span></>);
+        if (!it.options) {
+          return (
+            <li key={`${it.type}${i}`}>
+              <a className={`fi-btn fi-btn--${it.type}`} href={it.href} aria-label={it.label} title={it.label} draggable="false">{inner}</a>
+            </li>
+          );
+        }
+        const isOpen = open === i;
         return (
-          <li key={`${it.type}${i}`}>
-            <a className={`fi-btn fi-btn--${it.type}`} href={it.href} aria-label={it.label} title={it.label} draggable="false"
-              {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-              <span className="fi-ring" aria-hidden="true" />
-              <Icon size={26} aria-hidden="true" />
-              <span className="fi-tip" aria-hidden="true">{it.label}</span>
-            </a>
+          <li key={`${it.type}${i}`} className={isOpen ? 'is-open' : ''}>
+            <button type="button" className={`fi-btn fi-btn--${it.type}`} aria-label={it.label} aria-expanded={isOpen} aria-haspopup="true" onClick={() => setOpen(isOpen ? -1 : i)}>{inner}</button>
+            {isOpen && (
+              <div className="fi-menu" role="menu" aria-label={it.label}>
+                {it.options.map((o, k) => (o.copy
+                  ? <button key={k} type="button" role="menuitem" className="fi-opt" onClick={() => copy(o.copy)}>{copied ? 'Copied!' : o.label}</button>
+                  : <a key={k} role="menuitem" className="fi-opt" href={o.href} target="_blank" rel="noopener noreferrer" draggable="false" onClick={() => setOpen(-1)}>{o.label}{o.detail && <small>{o.detail}</small>}</a>))}
+              </div>
+            )}
           </li>
         );
       })}

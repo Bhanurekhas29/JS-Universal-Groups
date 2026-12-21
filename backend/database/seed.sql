@@ -267,5 +267,5 @@ UPDATE brand_settings SET favicon = 'media/brand/favicon.png' WHERE favicon IS N
 DELETE FROM floating_icons;
 INSERT INTO floating_icons (icon_type, label, desk, message, visible, sort_order) VALUES
  ('whatsapp', 'Chat on WhatsApp', 'dubai', NULL, 1, 1),
- ('call', 'Call us', 'dubai', NULL, 1, 2),
+ ('call', 'Call us', 'dubai', NULL, 0, 2),
  ('email', 'Email us', 'dubai', NULL, 1, 3);
