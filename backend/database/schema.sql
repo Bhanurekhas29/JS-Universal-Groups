@@ -172,6 +172,7 @@ CREATE TABLE IF NOT EXISTS footer_settings (
     social_instagram   VARCHAR(300) NULL,
     social_twitter     VARCHAR(300) NULL,
     social_linkedin    VARCHAR(300) NULL,
+    social_google      VARCHAR(300) NULL,
     updated_at         TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

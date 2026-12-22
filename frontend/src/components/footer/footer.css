@@ -76,6 +76,7 @@
 .pf-soc--instagram { background: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af); }
 .pf-soc--twitter { background: #000; }
 .pf-soc--linkedin { background: #0a66c2; }
+.pf-soc--google { background: #4285f4; }
 .pf-soc:hover, .pf-soc:focus-visible { transform: translateY(-4px) scale(1.08); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); outline: none; }
 .pf-soc:focus-visible { box-shadow: 0 0 0 3px rgba(201, 154, 46, 0.6); }
 @media (prefers-reduced-motion: reduce) { .pf-soc:hover, .pf-soc:focus-visible { transform: none; } }

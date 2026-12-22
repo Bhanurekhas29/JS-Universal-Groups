@@ -7,7 +7,7 @@ const FOOTER_TEXT_MAX = [
     'first_office_text' => 80, 'second_office_text' => 80, 'hours_text' => 120, 'copyright_text' => 200,
 ];
 
-const FOOTER_SOCIAL = ['youtube' => 'YouTube', 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'twitter' => 'X (Twitter)', 'linkedin' => 'LinkedIn'];
+const FOOTER_SOCIAL = ['youtube' => 'YouTube', 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'twitter' => 'X (Twitter)', 'linkedin' => 'LinkedIn', 'google' => 'Google'];
 
 function site_pages(): array
 {

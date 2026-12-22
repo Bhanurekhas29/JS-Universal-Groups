@@ -85,10 +85,10 @@ $pdo = db();
 $pdo->beginTransaction();
 try {
     $pdo->prepare(
-        'UPDATE footer_settings SET description=?, quick_links_title=?, destinations_title=?, offices_title=?, first_office_text=?, second_office_text=?, hours_text=?, copyright_text=?, social_youtube=?, social_facebook=?, social_instagram=?, social_twitter=?, social_linkedin=? WHERE id = 1'
+        'UPDATE footer_settings SET description=?, quick_links_title=?, destinations_title=?, offices_title=?, first_office_text=?, second_office_text=?, hours_text=?, copyright_text=?, social_youtube=?, social_facebook=?, social_instagram=?, social_twitter=?, social_linkedin=?, social_google=? WHERE id = 1'
     )->execute([$n($text['description']), $n($text['quick_links_title']), $n($text['destinations_title']), $n($text['offices_title']),
                 $n($text['first_office_text']), $n($text['second_office_text']), $n($text['hours_text']), $n($text['copyright_text']),
-                $n($social['youtube']), $n($social['facebook']), $n($social['instagram']), $n($social['twitter']), $n($social['linkedin'])]);
+                $n($social['youtube']), $n($social['facebook']), $n($social['instagram']), $n($social['twitter']), $n($social['linkedin']), $n($social['google'])]);
     $pdo->exec('DELETE FROM footer_items');
     $ins = $pdo->prepare('INSERT INTO footer_items (kind, label, tone, target_type, page_key, url, visible, sort_order) VALUES (?,?,?,?,?,?,?,?)');
     $order = [];

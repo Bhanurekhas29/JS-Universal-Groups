@@ -15,11 +15,11 @@ const TABS = [
   { key: 'social', label: 'Social media' },
   { key: 'bottom', label: 'Bottom bar' },
 ];
-const SOCIAL = [['youtube', 'YouTube'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['twitter', 'X (Twitter)'], ['linkedin', 'LinkedIn']];
+const SOCIAL = [['youtube', 'YouTube'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['twitter', 'X (Twitter)'], ['linkedin', 'LinkedIn'], ['google', 'Google']];
 const TEXT_TAB = {
   description: 'brand', quick_links_title: 'quick', destinations_title: 'destinations',
   offices_title: 'offices', first_office_text: 'offices', second_office_text: 'offices', hours_text: 'offices', copyright_text: 'bottom',
-  social_youtube: 'social', social_facebook: 'social', social_instagram: 'social', social_twitter: 'social', social_linkedin: 'social',
+  social_youtube: 'social', social_facebook: 'social', social_instagram: 'social', social_twitter: 'social', social_linkedin: 'social', social_google: 'social',
 };
 const KIND_TAB = { badge: 'brand', quick: 'quick', destination: 'destinations', legal: 'bottom' };
 const CUSTOM = '__custom';
@@ -286,7 +286,7 @@ export default function FooterSettings() {
                 <p className="ac-hint">Paste the full page link for each platform. An icon shows in the website footer only when its link is filled in. Leave a box empty to hide that icon.</p>
                 {SOCIAL.map(([k, name]) => (
                   <Field key={k} id={`ft-social_${k}`} label={name} optional error={errors[`social_${k}`]}>
-                    <input id={`ft-social_${k}`} type="url" inputMode="url" autoCapitalize="none" className="ac-input" maxLength={300} placeholder={`https://www.${k === 'twitter' ? 'x' : k}.com/yourpage`} disabled={ro} value={form[`social_${k}`] || ''} onChange={set(`social_${k}`)} />
+                    <input id={`ft-social_${k}`} type="url" inputMode="url" autoCapitalize="none" className="ac-input" maxLength={300} placeholder={k === 'google' ? 'https://share.google/yourbusiness' : `https://www.${k === 'twitter' ? 'x' : k}.com/yourpage`} disabled={ro} value={form[`social_${k}`] || ''} onChange={set(`social_${k}`)} />
                   </Field>
                 ))}
               </div>
