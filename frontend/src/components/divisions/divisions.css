@@ -32,9 +32,16 @@
 .dv-btn:hover svg { transform: translateX(4px); }
 .dv-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .dv-side { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.84rem; font-weight: 600; color: var(--color-text-muted); white-space: nowrap; }
-@media (min-width: 700px) { .dv-btn { padding: 0.55rem 1.1rem; text-align: center; flex: 1 1 auto; }
-@media (min-width: 700px) and (max-width: 1279px) { .dv-foot { flex-direction: column; align-items: stretch; } .dv-foot .dv-btn { flex: 0 0 auto; } .dv-side { text-align: left; } }
-@media (min-width: 1024px) and (max-width: 1279px) { .dv-btn { min-height: 70px; } } .dv-side { font-size: 0.78rem; letter-spacing: -0.01em; } }
+@media (min-width: 700px) {
+  .dv-btn { padding: 0.55rem 1.1rem; text-align: center; flex: 1 1 auto; }
+  .dv-side { font-size: 0.78rem; letter-spacing: -0.01em; }
+}
+@media (min-width: 700px) and (max-width: 1279px) {
+  .dv-foot { flex-direction: column; align-items: stretch; }
+  .dv-foot .dv-btn { flex: 0 0 auto; }
+  .dv-side { text-align: left; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .dv-btn { min-height: 70px; } }
 
 /* Carousel (4 or more cards) */
 .dv-track { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 4px; padding: 12px 4px 30px; margin: -12px -4px -30px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
