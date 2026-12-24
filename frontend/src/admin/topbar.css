@@ -255,3 +255,9 @@
 @media (prefers-reduced-motion: reduce) {
   .tb-dd, .tb-chev, .tb-badge, .tb-modal, .tb-modal-backdrop, .tb-search.is-expanded, .tb-tip::after { animation: none !important; transition: none !important; }
 }
+
+/* Phones: a long page name is cut short instead of pushing the icons off screen */
+@media (max-width: 767px) {
+  .tb-crumb { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .tb-spacer { min-width: 0; }
+}

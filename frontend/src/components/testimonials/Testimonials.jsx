@@ -89,7 +89,26 @@ function Carousel({ items }) {
   }, [update]);
 
   const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-  const goTo = (i) => { const m = measure(); if (m) m.el.scrollTo({ left: m.left(i), behavior }); };
+  // Slide to the page while its cards glide in one after another from the direction of travel.
+  const goTo = (i) => {
+    const m = measure();
+    if (!m) return;
+    const from = m.el.scrollLeft;
+    const to = m.left(i);
+    m.el.scrollTo({ left: to, behavior });
+    if (behavior === 'auto' || Math.abs(to - from) < 1) return;
+    const dir = to > from ? 1 : -1;
+    const slides = [...m.el.children];
+    const start = slides[0].offsetLeft;
+    slides
+      .filter((s) => s.offsetLeft - start >= to - 2 && s.offsetLeft - start < to + m.el.clientWidth - 2)
+      .forEach((s, n, shown) => {
+        s.firstElementChild?.animate?.(
+          [{ opacity: 0, transform: `translateX(${dir * 60}px) scale(0.92)` }, { opacity: 1, transform: 'none' }],
+          { duration: 750, delay: 120 + (dir > 0 ? n : shown.length - 1 - n) * 130, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
+        );
+      });
+  };
   const onKey = (e) => {
     if (e.target !== track.current) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); goTo(Math.min(state.pages - 1, state.page + 1)); }

@@ -11,3 +11,6 @@
 .tm-tools { display: flex; gap: 0.35rem; margin-left: auto; }
 .tm-photo { max-width: 240px; }
 .tm-photo .hm-img-prev { aspect-ratio: 1; }
+
+/* 44px touch targets for the review buttons */
+.tm-row .ac-iconbtn, [class^="tm-"] .ac-iconbtn { width: 44px; height: 44px; }
