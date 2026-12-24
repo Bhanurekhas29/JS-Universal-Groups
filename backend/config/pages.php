@@ -21,9 +21,11 @@ return [
     'real_estate'    => ['group' => 'pages', 'actions' => ['view', 'edit'], 'seo' => true], // sections are edited inside the page: no Add or Delete
     'about'          => ['group' => 'pages', 'actions' => ['view', 'edit'], 'seo' => true], // sections are edited inside the page: no Add or Delete
     'contact'        => ['group' => 'pages', 'actions' => ['view', 'edit'], 'seo' => true], // sections are edited inside the page: no Add or Delete
+    'charitable_popup' => ['group' => 'pages', 'actions' => ['view', 'edit']], // Charitable Trust popup, edited in tabs
     'header'         => ['group' => 'pages', 'actions' => ['view', 'edit']], // one settings form: no Add or Delete
     'footer'         => ['group' => 'pages', 'actions' => ['view', 'edit']], // lists are managed inside one form: no Add or Delete
     'floating_icons' => ['group' => 'pages', 'actions' => $all],
     'legal_pages'    => ['group' => 'pages', 'actions' => $all],
     'faqs'           => ['group' => 'pages', 'actions' => $all],
+    'testimonials'   => ['group' => 'pages', 'actions' => $all],
 ];

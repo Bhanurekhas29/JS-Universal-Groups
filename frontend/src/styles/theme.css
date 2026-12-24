@@ -25,6 +25,13 @@
   --color-error-bg: #fdecea;
   --color-danger: #d93025;
   --color-hover: #eef1f6;
+  --color-tint-blue: #f0f4ff; /* Charitable Trust popup cards */
+  --color-tint-border: #c7cbda;
+  --color-blue-bright: #24457d; /* Testimonials band */
+  --color-blue-mid: #132a55;
+  --color-blue-dark: #0b1d3d;
+  --color-gold-light: #f4dc9c;
+  --color-review-text: #000000;
 
   /* Fonts */
   --font-heading: 'Playfair Display', Georgia, serif;

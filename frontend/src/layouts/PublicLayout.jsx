@@ -7,6 +7,7 @@ import PublicFooter from '../components/footer/PublicFooter.jsx';
 import LoadingScreen from '../components/ui/LoadingScreen.jsx';
 import FloatingIcons from '../components/floating/FloatingIcons.jsx';
 import { LegalProvider } from '../context/LegalContext.jsx';
+import { CharityProvider } from '../context/CharityContext.jsx';
 import SeoManager from '../components/ui/SeoManager.jsx';
 import ScrollManager from '../components/ui/ScrollManager.jsx';
 
@@ -15,6 +16,7 @@ export default function PublicLayout() {
   return (
     <BrandProvider>
       <LegalProvider>
+      <CharityProvider>
       <LoadingScreen />
       <ScrollManager />
       <SeoManager />
@@ -30,6 +32,7 @@ export default function PublicLayout() {
           </div>
         </FooterProvider>
       </HeaderProvider>
+      </CharityProvider>
       </LegalProvider>
     </BrandProvider>
   );

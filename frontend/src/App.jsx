@@ -7,6 +7,7 @@ import Contact from './pages/Contact.jsx';
 import RealEstate from './pages/RealEstate.jsx';
 import PublicPlaceholder from './pages/PublicPlaceholder.jsx';
 import LegalRoute from './pages/LegalRoute.jsx';
+import CharityRoute from './pages/CharityRoute.jsx';
 import NotFound from './pages/NotFound.jsx';
 import adminRoutes from './admin/routes.jsx';
 
@@ -22,7 +23,7 @@ export default function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="visa-immigration" element={<PublicPlaceholder />} />
         <Route path="renita-realtors" element={<Navigate to="/real-estate" replace />} />
-        <Route path="charitable-trust" element={<PublicPlaceholder />} />
+        <Route path="charitable-trust" element={<CharityRoute />} />
         <Route path="privacy-policy" element={<LegalRoute slug="privacy-policy" />} />
         <Route path="terms-of-service" element={<LegalRoute slug="terms-of-service" />} />
         <Route path="disclaimer" element={<LegalRoute slug="disclaimer" />} />

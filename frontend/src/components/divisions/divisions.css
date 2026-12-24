@@ -23,7 +23,8 @@
 .dv-card-title { margin: 0 0 0.9rem; font-size: clamp(1.35rem, 4vw, 1.7rem); font-weight: 600; line-height: 1.25; color: var(--color-text); }
 .dv-desc { margin: 0; line-height: 1.75; color: var(--color-text-muted); }
 
-.dv-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1rem; padding: 1rem 1.4rem 1.3rem; border-top: 1px solid var(--color-border); }
+/* side text sits under the button on every card, so the buttons line up however long a label is */
+.dv-foot { display: flex; flex-direction: column; align-items: stretch; gap: 0.8rem; padding: 1rem 1.4rem 1.3rem; border-top: 1px solid var(--color-border); }
 .dv-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0 1.3rem; border-radius: var(--radius); background: var(--color-primary); color: #fff; font-weight: 600; text-decoration: none; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); }
 .dv-btn::after { content: ''; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-20deg); }
 .dv-btn:hover { background: var(--color-secondary); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(7, 24, 48, 0.3); }
@@ -31,15 +32,10 @@
 .dv-btn svg { transition: transform var(--transition); }
 .dv-btn:hover svg { transform: translateX(4px); }
 .dv-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-.dv-side { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.84rem; font-weight: 600; color: var(--color-text-muted); white-space: nowrap; }
+.dv-side { text-align: center; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.84rem; font-weight: 600; color: var(--color-text-muted); white-space: nowrap; }
 @media (min-width: 700px) {
-  .dv-btn { padding: 0.55rem 1.1rem; text-align: center; flex: 1 1 auto; }
+  .dv-btn { padding: 0.55rem 1.1rem; text-align: center; }
   .dv-side { font-size: 0.78rem; letter-spacing: -0.01em; }
-}
-@media (min-width: 700px) and (max-width: 1279px) {
-  .dv-foot { flex-direction: column; align-items: stretch; }
-  .dv-foot .dv-btn { flex: 0 0 auto; }
-  .dv-side { text-align: left; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) { .dv-btn { min-height: 70px; } }
 

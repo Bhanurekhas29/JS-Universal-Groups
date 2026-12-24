@@ -1,0 +1,63 @@
+/* Reviews: navy blue band with white cards, photo or initials in a gold ring on top. */
+.tst { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, var(--color-blue-bright) 0%, var(--color-blue-mid) 45%, var(--color-blue-dark) 100%); color: #fff; }
+.tst-wrap { max-width: 1280px; margin: 0 auto; padding: 3.2rem 1rem 3rem; }
+.tst-head + .tst-carousel .tst-track { margin-top: -0.4rem; }
+.tst-head { text-align: center; }
+.tst-eyebrow { display: flex; align-items: center; justify-content: center; gap: 0.7rem; margin: 0 0 0.5rem; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em; color: var(--color-gold-light); }
+.tst-eyebrow::before, .tst-eyebrow::after { content: ''; width: 42px; height: 1px; background: linear-gradient(90deg, transparent, var(--color-accent)); }
+.tst-eyebrow::after { transform: scaleX(-1); }
+.tst-title { margin: 0 0 0.9rem; font-family: var(--font-heading); font-size: clamp(1.7rem, 3.4vw, 2.5rem); color: #fff; overflow-wrap: anywhere; }
+.tst-badge { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem 0.6rem; margin: 0; padding: 0.55rem 1.2rem; border-radius: 999px; background: #fff; color: var(--color-primary); font-size: 1rem; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25); }
+.tst-badge strong { font-size: 1.2rem; }
+.tst-stars { display: inline-flex; gap: 3px; color: var(--color-accent); }
+.tst-stars svg { fill: none; opacity: 0.45; }
+.tst-stars svg.is-on { fill: currentColor; opacity: 1; }
+
+.tst-track { display: flex; gap: 1.4rem; margin: 0; padding: 4.2rem 4px 1.8rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.tst-track::-webkit-scrollbar { display: none; }
+.tst-track:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; border-radius: var(--radius-lg); }
+/* cards keep their own height, so opening one review does not stretch the others */
+.tst-slide { align-items: flex-start; display: flex; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.tst-card { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 3.2rem 1.4rem 1.4rem; text-align: center; background: #fff; color: var(--color-primary); border-top: 4px solid var(--color-accent); border-radius: 20px; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.tst-card::after { content: '\201D'; position: absolute; top: 4px; right: 18px; font-family: var(--font-heading); font-size: 5.5rem; line-height: 1; color: var(--color-accent); opacity: 0.18; pointer-events: none; }
+.tst-card:hover { transform: translateY(-6px); box-shadow: 0 28px 48px rgba(0, 0, 0, 0.42); }
+.tst-card--plain { padding-top: 1.8rem; }
+.tst-av { position: absolute; top: -44px; left: 50%; width: 84px; height: 84px; margin-left: -42px; padding: 3px; border-radius: 50%; background: linear-gradient(135deg, var(--color-gold-light), var(--color-accent) 45%, #8f6a17); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.28); transition: transform 0.35s ease; }
+.tst-card:hover .tst-av { transform: scale(1.07); }
+.tst-av > span { width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; border: 3px solid #fff; border-radius: 50%; background: var(--color-primary); color: var(--color-gold-light); font-family: var(--font-heading); font-size: 1.45rem; }
+.tst-av img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tst-name { margin: 0; font-family: var(--font-heading); font-size: 1.28rem; overflow-wrap: anywhere; }
+.tst-src { margin: 0.15rem 0 0.6rem; font-size: 0.9rem; color: var(--color-text-muted); }
+.tst-rule { width: 40px; height: 2px; margin: 0.8rem 0; background: linear-gradient(90deg, transparent, var(--color-accent), transparent); transition: width 0.35s ease; }
+.tst-card:hover .tst-rule { width: 90px; }
+.tst-text { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; width: 100%; margin: 0; font-size: 1.1rem; font-style: italic; line-height: 1.75; min-height: 7em; color: var(--color-review-text); white-space: pre-line; overflow-wrap: anywhere; }
+.tst-text.is-open { display: block; }
+.tst-read { min-height: var(--tap-size); padding: 0 0.8rem; margin-top: 0.2rem; border: 0; background: none; color: var(--color-sandal-dark); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.tst-read-space { height: var(--tap-size); margin-top: 0.2rem; }
+.tst-read:hover { text-decoration: underline; }
+.tst-read:focus-visible, .tst-arrow:focus-visible, .tst-dot:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+.tst-nav { display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
+.tst-arrow { flex: none; width: var(--tap-size); height: var(--tap-size); display: grid; place-items: center; border: 1px solid var(--color-accent); border-radius: 50%; background: #fff; color: var(--color-primary); cursor: pointer; transition: transform 0.2s, background 0.2s; }
+.tst-arrow:hover:not(:disabled) { background: var(--color-gold-light); transform: translateY(-2px); }
+.tst-arrow:disabled { opacity: 0.4; cursor: default; }
+.tst-dots { display: flex; flex-wrap: wrap; justify-content: center; }
+.tst-dot { width: 28px; height: var(--tap-size); display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.tst-dot span { width: 8px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.4); transition: width 0.3s, background 0.3s; }
+.tst-dot.is-active span { width: 24px; background: var(--color-accent); }
+.tst-count { min-width: 70px; margin: 0; text-align: center; font-weight: 700; }
+
+@media (min-width: 640px) { .tst-slide { flex-basis: calc((100% - 1.4rem) / 2); } }
+@media (min-width: 1024px) {
+  .tst-wrap { padding-left: 2rem; padding-right: 2rem; }
+  .tst-slide { flex-basis: calc((100% - 2.8rem) / 3); }
+}
+.tst-track--few { justify-content: safe center; }
+/* cards rise one after another the first time the section is seen */
+.tst-carousel .tst-slide { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s ease; transition-delay: calc(var(--i) * 120ms); }
+.tst-carousel.is-in .tst-slide { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tst-carousel .tst-slide { opacity: 1; transform: none; transition: none; }
+  .tst-card, .tst-av, .tst-rule, .tst-arrow, .tst-dot span { transition: none; }
+  .tst-card:hover, .tst-card:hover .tst-av, .tst-arrow:hover:not(:disabled) { transform: none; }
+}
